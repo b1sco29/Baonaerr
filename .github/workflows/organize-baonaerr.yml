@@ -1,0 +1,29 @@
+name: Organize Baonaerr files
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/organize-baonaerr.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  organize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move project files
+        shell: bash
+        run: |
+          mkdir -p data/pilot docs examples scripts
+          git mv -- admissions-2027-coverage.json admissions-2027-programs.json admissions-history-2024-2026.json data/
+          git mv -- chsi-institutions.json chsi-masters-majors.json chsi-research-directions-sample.json data/
+          git mv -- admissions-history-pilot.json sustech-081200-2026.json data/pilot/
+          git mv -- baonaerr-preview.png docs/
+          git mv -- kaoyan-recommendation-pilot.html sustech-admissions-pilot.html examples/
+          git mv -- embed-admissions.py embed-majors.py scripts/
+          git diff --cached --name-status --find-renames=100%
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Organize Baonaerr files"
+          git push origin HEAD:refs/heads/main
