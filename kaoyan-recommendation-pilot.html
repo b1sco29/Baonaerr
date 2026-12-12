@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>考研择校推荐试算</title>
+<style>
+:root{color-scheme:light;--ink:#182c2b;--muted:#52615d;--line:#d9e3dc;--deep:#163c35;--green:#edf6ef;--sand:#fcf1dc}*{box-sizing:border-box}body{margin:0;background:#f3f4ed;color:var(--ink);font:15px/1.55 Inter,"Microsoft YaHei",sans-serif}main{max-width:1260px;margin:auto;padding:26px 24px 48px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(27px,4vw,40px)}h2{font-size:20px}h3{font-size:17px}.intro{background:var(--deep);border-radius:17px;color:white;padding:23px 26px;margin-bottom:15px}.intro p{margin:0;color:#dcebe2}.layout{display:grid;grid-template-columns:minmax(310px,380px) minmax(0,1fr);gap:16px;align-items:start}.panel,.project{min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px}.project{margin:0 0 10px}.muted,small{color:var(--muted);font-size:13px}fieldset{border:0;margin:0 0 12px;padding:0;min-width:0}legend{font-weight:700;margin-bottom:7px}input,select,button{font:inherit}input,select{width:100%;min-width:0;border:1px solid #a6b8ad;border-radius:7px;color:var(--ink);background:white;padding:6px}button{cursor:pointer;color:white;background:var(--deep);border:0;border-radius:8px;padding:8px 13px}button:hover{background:#245649}:focus-visible{outline:2px solid #29785e;outline-offset:2px}.preset{margin:0 0 14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}.pair label{display:grid;gap:4px;font-size:13px;font-weight:650}.scores{display:grid;grid-template-columns:62px repeat(3,minmax(0,1fr));gap:5px;font-size:13px;text-align:center;align-items:center}.scores strong{text-align:left}.toolbar{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.badge{display:inline-block;background:var(--green);border-radius:6px;padding:3px 7px;font-size:13px;font-weight:700;margin:0 5px 5px 0}.warning{background:var(--sand)}.negative{background:#fae4e4}.card-note{margin:4px 0 9px}.scoring{display:flex;flex-wrap:wrap;gap:7px 13px;padding:9px 0;font-size:13px}.scoring span{display:block}.scroll{overflow-x:auto}.history{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.history th,.history td{border-bottom:1px solid var(--line);padding:6px 5px;text-align:left;vertical-align:top}.history th{white-space:nowrap}details{margin-top:10px}summary{cursor:pointer;font-weight:700}a{color:#176553}.err{color:#a52d3c;margin:7px 0;font-size:13px}ul{padding-left:21px}li{margin:5px 0}@media(max-width:780px){.layout{grid-template-columns:1fr}main{padding:13px 11px 30px}.panel,.project{padding:13px}.intro{padding:15px}}
+ .layout > section { min-width: 0; }
+</style></head><body><main>
+<header class="intro"><h1>考研择校推荐试算</h1><p>2027 报考 · 计算机科学与技术 081200 · 全日制学硕 · 两个试点项目</p></header>
+<div class="layout">
+<form class="panel" id="candidate" novalidate>
+<h2>考生条件</h2>
+<div class="toolbar preset"><button type="button" id="sample">加载 350 分示例</button><small>各科可分别修改</small></div>
+<fieldset><legend>备考科目</legend><div class="pair">
+<label>思想政治理论代码<input id="exam-0" inputmode="numeric" maxlength="3" value="101" pattern="[0-9]{3}" required></label>
+<label>外国语代码<input id="exam-1" inputmode="numeric" maxlength="3" value="201" pattern="[0-9]{3}" required></label>
+<label>业务课一代码<input id="exam-2" inputmode="numeric" maxlength="3" value="301" pattern="[0-9]{3}" required></label>
+<label>业务课二代码<input id="exam-3" inputmode="numeric" maxlength="3" value="408" pattern="[0-9]{3}" required></label>
+<label>可接受换科<select id="switch"><option value="no">否</option><option value="yes">是</option></select></label>
+</div></fieldset>
+<fieldset><legend>分科估分</legend><div class="scores" id="scores"><span></span><span>保守</span><span>基准</span><span>乐观</span></div><p class="err" id="error" role="status"></p></fieldset>
+<fieldset><legend>择校偏好与底线</legend><div class="pair">
+<label>首选方向（名称）<input id="direction" placeholder="例如计算机应用技术"></label>
+<label>首选培养城市<input id="city" placeholder="可留空"></label>
+<label>排除的培养城市<input id="exclude-city" placeholder="可留空"></label>
+<label>全程学费上限（元）<input id="fee" type="number" min="0" step="1" placeholder="可留空"></label>
+<label>最长学制（年）<input id="years" type="number" min="1" max="10" step=".5" placeholder="可留空"></label>
+<label>最低统考名额（人）<input id="seats" type="number" min="1" step="1" placeholder="可留空"></label>
+<label>期望机试占复试比例（%）<input id="machine" type="number" min="0" max="100" step="1" placeholder="可留空"></label>
+</div></fieldset>
+</form>
+<section aria-labelledby="results-title">
+<h2 id="results-title">报考项目</h2>
+<p class="muted" id="total"></p>
+<div id="results"></div>
+<details class="panel"><summary>查看判定规则和权重</summary>
+<ul>
+<li>当年目录、换科、排除城市、预算、学制、统考名额先做筛选。考生设置底线时，缺少对应校方数据的项目标为待核实。</li>
+<li>预测区间逐年对照总分线和各科线。最近可比年乐观估分仍有一项未达线时提示过线风险。至少两年同口径名单与可比科目才出常规档位。三年资料均齐备、保守估分逐年达线且达到多数年份拟录取上四分位，招生稳定也已核实，才给相对稳妥。</li>
+<li>同档参考权重为初试竞争力 45、方向 20、科目 15、复试形式 10、地域与费用 10。45 分包含拟录取历史中位数位置 30 分和基准过线年份比例 15 分。中位数分差按每 1 分对应 2.5 个匹配点换算，在 0–100 封顶。</li>
+<li>方向用目录文本匹配，科目按一致的代码占比，复试形式按机试比重差值，地域和费用各 5 分。项目证据待补的对应权重保留为空。只有同档且全部指标有依据的项目才进入分数排序。</li>
+</ul></details>
+</section></div></main>
+<script type="application/json" id="project-data">{
+  "application_year": 2027,
+  "history_years": [
+    2024,
+    2025,
+    2026
+  ],
+  "programs": [
+    {
+      "id": "ict-081200",
+      "name": "中国科学院大学 · 中科院计算所",
+      "major": "081200",
+      "mode": "全日制学硕",
+      "city": null,
+      "location_label": "北京（招生单位所在地）",
+      "current_catalog_verified": true,
+      "catalog_source": "https://admission.ucas.ac.cn/info/ZhaoshengDanweiDetail/9e780c52-baf5-4020-b453-bc4510579559/8013212027",
+      "exam_codes": [
+        "101",
+        "201",
+        "301",
+        "408"
+      ],
+      "directions": [
+        "计算机应用技术",
+        "计算机系统结构",
+        "计算机软件与理论"
+      ],
+      "tuition": null,
+      "years": null,
+      "seats": null,
+      "machine_share": null,
+      "history": [
+        {
+          "year": 2024,
+          "cutoff": {
+            "total": 312,
+            "subjects": [
+              37,
+              37,
+              67,
+              80
+            ]
+          },
+          "cutoff_scope": "普通计划学术型统一线",
+          "comparable_exams": null,
+          "mixed_scope": true,
+          "aggregate_entered": {
+            "scope": "普通计划全专业",
+            "initial": {
+              "n": 143,
+              "mean": 345.85,
+              "median": 342,
+              "min": 312,
+              "max": 415,
+              "q75": 361.0
+            }
+          },
+          "aggregate_admitted": {
+            "scope": "普通计划学术型",
+            "initial": {
+              "n": 22,
+              "mean": 340.23,
+              "median": 332.5,
+              "min": 312.0,
+              "max": 387.0,
+              "q75": 354.25
+            },
+            "retake": {
+              "n": 22,
+              "mean": 90.45,
+              "median": 91.0,
+              "min": 84.0,
+              "max": 95.0,
+              "q75": 92.75
+            },
+            "overall": {
+              "n": 22,
+              "mean": 79.41,
+              "median": 79.0,
+              "min": 73.0,
+              "max": 85.0,
+              "q75": 81.0
+            }
+          },
+          "source_files": [
+            "分数线2024.pdf",
+            "复试名单2024.pdf",
+            "拟录取名单2024.pdf"
+          ],
+          "note": "312 为普通计划学术型统一线。入围名单 143 人为普通计划跨专业汇总，拟录取名单仅能识别 22 名普通计划学术型考生。081200 单独样本和初试科目待核实。"
+        },
+        {
+          "year": 2025,
+          "cutoff": {
+            "total": 340,
+            "subjects": [
+              34,
+              34,
+              90,
+              90
+            ]
+          },
+          "comparable_exams": [
+            "101",
+            "201",
+            "301",
+            "408"
+          ],
+          "mixed_scope": false,
+          "admitted": {
+            "initial": {
+              "n": 38,
+              "mean": 361.58,
+              "median": 360.5,
+              "min": 340.0,
+              "max": 392.0,
+              "q75": 372.0
+            },
+            "retake": {
+              "n": 38,
+              "mean": 80.85,
+              "median": 80.425,
+              "min": 72.06,
+              "max": 87.69,
+              "q75": 83.8
+            },
+            "overall": {
+              "n": 38,
+              "mean": 76.58,
+              "median": 76.865,
+              "min": 70.93,
+              "max": 82.94,
+              "q75": 77.7975
+            }
+          },
+          "confirmed_entered_subset": {
+            "scope": "可从 081200 拟录取名单与复试名单交叉确认的入围考生",
+            "initial": {
+              "n": 38,
+              "mean": 361.58,
+              "median": 360.5,
+              "min": 340,
+              "max": 392,
+              "q75": 372.0
+            }
+          },
+          "aggregate_entered": {
+            "scope": "全部学术型",
+            "initial": {
+              "n": 41,
+              "mean": 359.88,
+              "median": 360,
+              "min": 310,
+              "max": 392,
+              "q75": 372.0
+            }
+          },
+          "alternative_cutoff": {
+            "total": 311,
+            "subjects": [
+              34,
+              34,
+              74,
+              90
+            ],
+            "status": "历年汇总页与当年公告口径未对齐"
+          },
+          "source_files": [
+            "分数线2025.pdf",
+            "复试名单2025.pdf",
+            "拟录取名单2025.pdf",
+            "2025 年专业目录.pdf"
+          ],
+          "sources": {
+            "当年复试公告": "https://ict.cas.cn/yjsjy/zsxx/sszs/202503/t20250317_7559803.html",
+            "国科大历年汇总（311）": "https://admission.ucas.ac.cn/Assistant/FractionLinePydw/79e1e9fe-31f8-43c7-9b72-3d2e11c95a52?dwid=80132"
+          },
+          "note": "按研究所当年公告采用 340 分。国科大历年汇总页的 311 分保留为待对齐来源。复试名单只标学术型，41 人为该类型汇总。38 名 081200 拟录取考生与复试名单逐条对上，剩余入围者的专业归属无法由名单确定。"
+        },
+        {
+          "year": 2026,
+          "cutoff": {
+            "total": 310,
+            "subjects": [
+              35,
+              35,
+              80,
+              80
+            ]
+          },
+          "comparable_exams": [
+            "101",
+            "201",
+            "301",
+            "408"
+          ],
+          "mixed_scope": true,
+          "entered": {
+            "initial": {
+              "n": 67,
+              "mean": 353.34,
+              "median": 350,
+              "min": 312,
+              "max": 413,
+              "q75": 375.0
+            }
+          },
+          "admitted": {
+            "initial": {
+              "n": 56,
+              "mean": 361.48,
+              "median": 362.0,
+              "min": 313.0,
+              "max": 413.0,
+              "q75": 382.25
+            },
+            "retake": {
+              "n": 56,
+              "mean": 84.18,
+              "median": 83.93,
+              "min": 73.56,
+              "max": 93.42,
+              "q75": 87.11
+            },
+            "overall": {
+              "n": 56,
+              "mean": 78.24,
+              "median": 78.065,
+              "min": 71.8,
+              "max": 86.97,
+              "q75": 81.32
+            }
+          },
+          "list_match": {
+            "matched_by_name_and_initial_total": 53,
+            "admitted_sample": 56
+          },
+          "source_files": [
+            "分数线2026.pdf",
+            "复试名单2026.pdf",
+            "统招拟录取名单2026.pdf",
+            "拟录取名单补录2026.pdf"
+          ],
+          "sources": {
+            "当年复试公告": "https://ict.cas.cn/yjsjy/zsxx/sszs/202603/t20260325_8175600.html",
+            "初试科目公告": "https://ict.cas.cn/yjsjy/zsxx/sszs/202507/t20250707_7881029.html",
+            "国科大历年汇总": "https://admission.ucas.ac.cn/Assistant/FractionLinePydw/79e1e9fe-31f8-43c7-9b72-3d2e11c95a52?dwid=80132"
+          },
+          "note": "081200 普通计划名单中，56 名拟录取者有 53 人能按姓名和初试总分与入围表对上。本部与代招培养单位归属未逐人标注。单独补录的是 085404 计算机技术。"
+        }
+      ]
+    },
+    {
+      "id": "sustech-081200",
+      "name": "南方科技大学 · 计算机科学与工程系",
+      "major": "081200",
+      "mode": "全日制学硕",
+      "city": null,
+      "location_label": "深圳（院校所在地）",
+      "current_catalog_verified": false,
+      "catalog_source": "https://yz.chsi.com.cn/zsgs/zsjz/detail.action?schCode=14325&zsgsId=3555718122",
+      "exam_codes": [
+        "101",
+        "201",
+        "301",
+        "408"
+      ],
+      "directions": null,
+      "tuition": null,
+      "years": null,
+      "seats": null,
+      "machine_share": null,
+      "past_tuition": 24000,
+      "past_years": 3,
+      "past_machine_share": 50,
+      "history": [
+        {
+          "year": 2024,
+          "note": "已查到院系细则，所列招生专业为电子科学与技术及电子信息。本专业的同口径统计留空。",
+          "sources": {
+            "复试细则": "https://cse.sustech.edu.cn/graduate/3757.html",
+            "拟录取公示": "https://cse.sustech.edu.cn/notices/1830.html"
+          }
+        },
+        {
+          "year": 2025,
+          "cutoff": {
+            "total": 309,
+            "subjects": [
+              34,
+              34,
+              51,
+              51
+            ]
+          },
+          "comparable_exams": null,
+          "entered": {
+            "initial": {
+              "n": 22,
+              "mean": 331.41,
+              "median": 329.0,
+              "min": 309,
+              "max": 380,
+              "q75": 337.5
+            }
+          },
+          "admitted": {
+            "initial": {
+              "n": 10,
+              "mean": 337.4,
+              "median": 334.0,
+              "min": 311.0,
+              "max": 380.0,
+              "q75": 344.0
+            },
+            "retake": {
+              "n": 10,
+              "mean": 80.69,
+              "median": 79.05,
+              "min": 67.1,
+              "max": 94.8,
+              "q75": 83.85
+            }
+          },
+          "sources": {
+            "复试细则及入围名单": "https://cse.sustech.edu.cn/graduate/3764.html",
+            "拟录取公示": "https://cse.sustech.edu.cn/notices/3598.html"
+          },
+          "note": "公示为计算机科学与技术一志愿。初试目录中的英语、数学具体科目代码待复核。"
+        },
+        {
+          "year": 2026,
+          "cutoff": {
+            "total": 313,
+            "subjects": [
+              35,
+              35,
+              53,
+              53
+            ]
+          },
+          "comparable_exams": [
+            "101",
+            "201",
+            "301",
+            "408"
+          ],
+          "mixed_scope": true,
+          "entered": {
+            "initial": {
+              "n": 30,
+              "mean": 347.57,
+              "median": 346.0,
+              "min": 313,
+              "max": 398
+            }
+          },
+          "admitted": {
+            "initial": {
+              "n": 18,
+              "mean": 359.17,
+              "median": 362.5,
+              "min": 321,
+              "max": 398
+            },
+            "retake": {
+              "n": 18,
+              "mean": 88.71,
+              "median": 88.5,
+              "min": 81.7,
+              "max": 96.3
+            }
+          },
+          "sources": {
+            "复试细则及入围名单": "https://cse.sustech.edu.cn/graduate/3754.html",
+            "拟录取公示": "https://cse.sustech.edu.cn/notices/3766.html",
+            "初试目录": "https://gs.sustech.edu.cn/static/upload/file/20250919/17582451522008.pdf"
+          },
+          "note": "入围排除 3 名免初试，拟录取包含 3 名校企联培。复试满分 100。"
+        }
+      ]
+    }
+  ],
+  "ict_supplement_2026": {
+    "major_code": "085404",
+    "major_name": "计算机技术",
+    "initial_publication": {
+      "initial": {
+        "n": 52,
+        "mean": 375.65,
+        "median": 379.0,
+        "min": 323.0,
+        "max": 441.0,
+        "q75": 392.0
+      },
+      "retake": {
+        "n": 52,
+        "mean": 83.88,
+        "median": 83.88,
+        "min": 74.32,
+        "max": 91.5,
+        "q75": 86.455
+      },
+      "overall": {
+        "n": 52,
+        "mean": 79.5,
+        "median": 79.575,
+        "min": 73.56,
+        "max": 89.15,
+        "q75": 82.065
+      }
+    },
+    "including_supplement": {
+      "initial": {
+        "n": 53,
+        "mean": 374.89,
+        "median": 377.0,
+        "min": 323.0,
+        "max": 441.0,
+        "q75": 392.0
+      },
+      "retake": {
+        "n": 53,
+        "mean": 83.81,
+        "median": 83.8,
+        "min": 74.32,
+        "max": 91.5,
+        "q75": 86.4
+      },
+      "overall": {
+        "n": 53,
+        "mean": 79.39,
+        "median": 79.56,
+        "min": 73.52,
+        "max": 89.15,
+        "q75": 82.02
+      }
+    },
+    "additional_count": 1,
+    "source_files": [
+      "统招拟录取名单2026.pdf",
+      "拟录取名单补录2026.pdf"
+    ]
+  }
+}</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("project-data").textContent);
+const byId = (id) => document.getElementById(id);
+const form = byId("candidate");
+const names = ["政治", "外语", "业务课一", "业务课二"];
+const bands = ["保守", "基准", "乐观"];
+const maximums = [100, 100, 150, 150];
+function node(tag, text, cls) {
+  const item = document.createElement(tag);
+  if (text !== undefined) item.textContent = text;
+  if (cls) item.className = cls;
+  return item;
+}
+function displayScores() {
+  names.forEach((name, i) => {
+    byId("scores").append(node("strong", name));
+    bands.forEach((band,j) => {
+      const input = node("input");
+      input.type = "number";
+      input.required = true;
+      input.id = "score-" + i + "-" + j;
+      input.min = "0";
+      input.max = maximums[i];
+      input.setAttribute("aria-label", name + " " + band + "估分");
+      byId("scores").append(input);
+    });
+  });
+}
+function readCandidate() {
+  const number = (id) => Number.isFinite(byId(id).valueAsNumber) ? byId(id).valueAsNumber : null;
+  const city = (id) => byId(id).value.trim().replace(/市$/, "");
+  const scores = bands.map((_, j) => names.map((_, i) => number("score-" + i + "-" + j)));
+  return {
+    scores, totals:scores.map((row) => row.reduce((sum,x) => sum + x, 0)),
+    exams:names.map((_, i) => byId("exam-" + i).value),
+    maySwitch:byId("switch").value === "yes",
+    direction:byId("direction").value.trim(), city:city("city"), excludedCity:city("exclude-city"),
+    tuition:number("fee"), years:number("years"), seats:number("seats"), machine:number("machine"),
+  };
+}
+const limit = (number) => Math.max(0, Math.min(100, number));
+const average = (values) => values.reduce((sum, x) => sum + x, 0) / values.length;
+const same = (a, b) => Array.isArray(a) && a.length === b.length && a.every((v,i) => v === b[i]);
+function historyCheck(year, candidate) {
+  if (!year.cutoff || !same(year.comparable_exams, candidate.exams)) return null;
+  const margins = candidate.scores.map((row, i) => ({
+    total:candidate.totals[i] - year.cutoff.total,
+    failed:names.filter((_, j) => row[j] < year.cutoff.subjects[j]),
+  }));
+  return {...year, margins, passes:margins.map(({total,failed}) => total >= 0 && !failed.length)};
+}
+function evaluate(program, candidate) {
+  const blocked = [], missing = [];
+  if (!program.current_catalog_verified) missing.push("2027 年专业目录待核实");
+  const count = program.current_catalog_verified ? program.exam_codes.filter((c,i) => c === candidate.exams[i]).length : null;
+  if (count !== null && count < 4) (candidate.maySwitch ? missing : blocked).push("需要调整 " + (4-count) + " 门初试科目");
+  if (candidate.excludedCity) {
+    if (!program.city) missing.push("实际培养城市待核实");
+    else if (program.city === candidate.excludedCity) blocked.push("培养城市在排除范围");
+  }
+  const conditions = [
+    ["全程学费", program.tuition, candidate.tuition, (x,y) => x > y],
+    ["基本学制", program.years, candidate.years, (x,y) => x > y],
+    ["统考名额", program.seats, candidate.seats, (x,y) => x < y],
+  ];
+  for (const [label, value, threshold, fails] of conditions) {
+    if (threshold === null) continue;
+    if (value === null) missing.push(label + "待核实");
+    else if (fails(value,threshold)) blocked.push(label + "超出你的底线");
+  }
+  const historical = program.history.map((year) => historyCheck(year,candidate)).filter(Boolean);
+  const withAdmissions = historical.filter((y) => y.admitted?.initial?.n >= 10 && !y.mixed_scope);
+  const recent = historical.at(-1);
+  const riskHigh = Boolean(recent && !recent.passes[2]);
+  let risk = "历史证据不足", band = 4;
+  if (riskHigh) { risk = "过线风险高"; band = 3; }
+  else if (withAdmissions.length >= 2) {
+    const meeting = withAdmissions.filter((y) => candidate.totals[1] >= y.admitted.initial.median).length;
+    const passes = historical.filter((y) => y.passes[1]).length;
+    const stable = program.stability_verified === true && withAdmissions.length === 3 &&
+      historical.every((y) => y.passes[0]) && withAdmissions.filter((y) =>
+        Number.isFinite(y.admitted.initial.q75) && candidate.totals[0] >= y.admitted.initial.q75).length >= 2;
+    if (stable) { risk = "相对稳妥"; band = 0; }
+    else if (2*meeting > withAdmissions.length && 2*passes > historical.length) { risk = "匹配"; band = 1; }
+    else { risk = "冲刺"; band = 2; }
+  }
+  const preferenceActive = candidate.tuition !== null || candidate.city;
+  const preferencesKnown = (!candidate.city || program.city) && (candidate.tuition === null || program.tuition !== null);
+  const preferenceValues = [];
+  if (candidate.city && program.city) preferenceValues.push(candidate.city === program.city ? 100 : 0);
+  if (candidate.tuition !== null && program.tuition !== null) preferenceValues.push(program.tuition <= candidate.tuition ? 100 : 0);
+  const metrics = [
+    ["录取初试中位数",30,withAdmissions.length >= 2 ? average(withAdmissions.map((y) =>
+      limit(50 + 2.5*(candidate.totals[1] - y.admitted.initial.median)))) : null],
+    ["复试线",15,historical.length ? 100*historical.filter((y) => y.passes[1]).length/historical.length : null],
+    ["研究方向",20,candidate.direction && program.directions ? (program.directions.some((x) => x.includes(candidate.direction)) ? 100 : 0) : null],
+    ["初试科目",15,count === null ? null : 100*count/4],
+    ["复试形式",10,candidate.machine !== null && program.machine_share !== null ? limit(100-2*Math.abs(candidate.machine-program.machine_share)) : null],
+    ["地域与费用",10,preferenceActive && preferencesKnown ? average(preferenceValues) : null]
+  ];
+  const known = metrics.filter(([, , value]) => value !== null);
+  const coverage = known.reduce((n,[,weight]) => n+weight,0);
+  const earned = known.reduce((n,[,weight,value]) => n+weight*value/100,0);
+  const decision = blocked.length ? "排除" : missing.length ? "报考条件待核实" : band < 3 ? "可进入候选" : "核查后再定";
+  return { program, metrics, coverage, earned, decision, band, risk, riskHigh, blocked, missing, historical };
+}
+function addLink(parent,label,url) {
+  const link = node("a",label);
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  parent.append(link);
+}
+function statsText(stats) {
+  return stats ? stats.mean + "／" + stats.median + "（" + stats.n + " 人）" : "待核实";
+}
+function historicalStatsText(season, stage, type) {
+  const exact = season[stage]?.[type];
+  if (exact) return statsText(exact);
+  const aggregate = stage === "entered" ? season.aggregate_entered : season.aggregate_admitted;
+  return aggregate?.[type] ? aggregate.scope + " · " + statsText(aggregate[type]) : "待核实";
+}
+function historyTable(program, evaluated) {
+  const box = node("div",undefined,"scroll");
+  const table = node("table",undefined,"history");
+  const header = table.createTHead().insertRow();
+  ["年度","复试总分线／单科线","入围初试","入围复试","拟录取初试","拟录取复试","我的基准估分"].forEach((label) => {
+    const cell = node("th",label);
+    cell.scope = "col";
+    header.append(cell);
+  });
+  const body = table.createTBody();
+  for (const year of program.history) {
+    const comparison = evaluated.historical.find((y) => y.year === year.year);
+    const margin = comparison?.margins[1];
+    const values = [year.year, year.cutoff ? year.cutoff.total + "／" + year.cutoff.subjects.join("/") : "待核实",
+      historicalStatsText(year,"entered","initial"),historicalStatsText(year,"entered","retake"),
+      historicalStatsText(year,"admitted","initial"),historicalStatsText(year,"admitted","retake"),
+      margin ? (margin.total > 0 ? "+" : "") + margin.total + " 分 · " +
+        (margin.failed.length ? margin.failed.join("、") + "未达线" : "单科达线") :
+        !year.cutoff ? "复试线待核实" : !year.comparable_exams ? "往年科目待核实" : "科目组合不同"];
+    const row = body.insertRow();
+    values.forEach((value) => { row.insertCell().textContent = value; });
+  }
+  box.append(table);
+  return box;
+}
+function card(result) {
+  const project = result.program;
+  const box = node("article",undefined,"project");
+  box.append(node("h3",project.name),node("p",project.major+" · "+project.mode+" · "+project.location_label,"muted"));
+  box.append(node("span",result.decision,"badge " + (result.blocked.length ? "negative" : "warning")));
+  box.append(node("span",result.risk,"badge " + (result.riskHigh ? "negative" : "")));
+  if (result.blocked.length || result.missing.length) {
+    box.append(node("p",[...result.blocked,...result.missing].join("；"),"card-note"));
+  }
+  const current = project.current_catalog_verified ? "2027 目录 · " + project.exam_codes.join(" / ") : "2027 招生简章";
+  const catalog = node("p",undefined,"muted");
+  addLink(catalog,current,project.catalog_source);
+  box.append(catalog);
+  const metrics = node("div",undefined,"scoring");
+  result.metrics.forEach(([label,weight,value]) => {
+    metrics.append(node("span",label+" "+(value === null ? "待评分" : (weight*value/100).toFixed(1))+" / "+weight));
+  });
+  box.append(metrics,node("p","证据覆盖 "+result.coverage+" / 100"+(result.coverage === 100 ? " · 匹配分 "+result.earned.toFixed(1) : ""),"muted"));
+  box.append(node("p","均值／中位数（样本量）","muted"),historyTable(project,result));
+  const details = node("details");
+  details.append(node("summary","年度来源和口径"));
+  const list = node("ul");
+  for (const year of project.history) {
+    const row = node("li",year.year+" 年　"+year.note+" ");
+    for (const [label,url] of Object.entries(year.sources ?? {})) {
+      addLink(row,label,url);
+      row.append("　");
+    }
+    if (year.source_files?.length) row.append(node("small","提供的 PDF · " + year.source_files.join("、")));
+    list.append(row);
+  }
+  details.append(list);
+  if (project.id === "ict-081200" && data.ict_supplement_2026) {
+    const supplement = data.ict_supplement_2026;
+    details.append(node("p","2026 年 " + supplement.major_code + " " + supplement.major_name +
+      "普通计划拟录取由 " + supplement.initial_publication.initial.n + " 人增至 " +
+      supplement.including_supplement.initial.n + " 人，含补录的初试均值／中位数为 " +
+      statsText(supplement.including_supplement.initial) + "。","muted"));
+  }
+  box.append(details);
+  return box;
+}
+function update() {
+  const input = readCandidate();
+  const message = !form.checkValidity() ? "请检查科目代码和输入范围。" :
+    input.scores[0].some((score,i) => score > input.scores[1][i] || input.scores[1][i] > input.scores[2][i])
+      ? "每科分数须按保守、基准、乐观从低到高填写。" : "";
+  byId("error").textContent = message;
+  const results = byId("results");
+  results.replaceChildren();
+  byId("total").textContent = message ? "" : "估分总计　"+input.totals.join(" / ")+" 分（保守 / 基准 / 乐观）";
+  if (message) return;
+  const order = ["可进入候选","核查后再定","报考条件待核实","排除"];
+  const ranking = data.programs.map((p) => evaluate(p,input)).sort((a,b) => {
+    const status = order.indexOf(a.decision)-order.indexOf(b.decision);
+    if (status) return status;
+    if (a.band !== b.band) return a.band-b.band;
+    if (a.decision !== "可进入候选") return 0;
+    const aComplete = a.coverage === 100;
+    const bComplete = b.coverage === 100;
+    if (aComplete !== bComplete) return Number(bComplete) - Number(aComplete);
+    return aComplete ? b.earned-a.earned : 0;
+  });
+  ranking.forEach((result) => results.append(card(result)));
+}
+function fillSample() {
+  const example = [[60,65,70],[60,65,70],[100,110,120],[100,110,120]];
+  example.forEach((row,i) => row.forEach((value,j) => { byId("score-"+i+"-"+j).value=value; }));
+  update();
+}
+displayScores();
+form.addEventListener("submit",(event) => event.preventDefault());
+form.addEventListener("input",update);
+byId("sample").addEventListener("click",fillSample);
+fillSample();
+</script></body></html>

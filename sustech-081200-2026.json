@@ -1,0 +1,107 @@
+{
+  "program": {
+    "year": 2026,
+    "institution": "南方科技大学",
+    "department": "计算机科学与工程系",
+    "major_code": "081200",
+    "major_name": "计算机科学与技术",
+    "degree": "学术型",
+    "study_mode": "全日制",
+    "length_years": 3,
+    "tuition_per_year": 8000,
+    "tuition_total": 24000,
+    "institution_city": "深圳",
+    "training_campus": null,
+    "industry_outcomes": null,
+    "exam_codes": [
+      "101",
+      "201",
+      "301",
+      "408"
+    ],
+    "initial_weight": 0.7,
+    "retake_weight": 0.3,
+    "machine_weight": 0.15,
+    "interview_weight": 0.15,
+    "source_cutoff": "https://cse.sustech.edu.cn/graduate/3754.html",
+    "source_admit": "https://cse.sustech.edu.cn/uploads/file/20260407/1775526524387443.pdf",
+    "source_catalog": "https://gs.sustech.edu.cn/static/upload/file/20250919/17582451522008.pdf",
+    "source_tuition": "https://business.sustech.edu.cn/mba/web/toastDetail.php?id=29"
+  },
+  "cutoff": {
+    "total": 313,
+    "politics": 35,
+    "english": 35,
+    "math": 53,
+    "408": 53
+  },
+  "shortlist": {
+    "n": 30,
+    "total": {
+      "n": 30,
+      "mean": 347.57,
+      "median": 346.0,
+      "min": 313,
+      "max": 398
+    },
+    "politics": {
+      "n": 30,
+      "mean": 70.2,
+      "median": 71.0,
+      "min": 57,
+      "max": 82
+    },
+    "english": {
+      "n": 30,
+      "mean": 68.43,
+      "median": 70.0,
+      "min": 43,
+      "max": 83
+    },
+    "math": {
+      "n": 30,
+      "mean": 110.07,
+      "median": 110.5,
+      "min": 81,
+      "max": 139
+    },
+    "408": {
+      "n": 30,
+      "mean": 98.87,
+      "median": 96.0,
+      "min": 70,
+      "max": 124
+    }
+  },
+  "admit": {
+    "n": 18,
+    "industry_joint_training_count": 3,
+    "initial": {
+      "n": 18,
+      "mean": 359.17,
+      "median": 362.5,
+      "min": 321,
+      "max": 398
+    },
+    "retake": {
+      "n": 18,
+      "mean": 88.71,
+      "median": 88.5,
+      "min": 81.7,
+      "max": 96.3
+    },
+    "overall": {
+      "n": 18,
+      "mean": 76.89,
+      "median": 76.94,
+      "min": 71.3,
+      "max": 84.61
+    }
+  },
+  "definitions": {
+    "shortlist": "官网复试细则表格中有初试总分和四科成绩的普通一志愿复试考生",
+    "admit": "官网拟录取 PDF 中列出的普通一志愿拟录取记录，按录取表统计",
+    "excluded": "免初试、招生计划单列或未形成完整分数记录的记录未计入",
+    "limitations": "只代表 2026 年单个专业、单个院系和单一招生口径，不是下一年录取概率"
+  }
+}

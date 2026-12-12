@@ -1,0 +1,446 @@
+{
+  "application_year": 2027,
+  "history_years": [
+    2024,
+    2025,
+    2026
+  ],
+  "programs": [
+    {
+      "id": "ict-081200",
+      "name": "中国科学院大学 · 中科院计算所",
+      "major": "081200",
+      "mode": "全日制学硕",
+      "city": null,
+      "location_label": "北京（招生单位所在地）",
+      "current_catalog_verified": true,
+      "catalog_source": "https://admission.ucas.ac.cn/info/ZhaoshengDanweiDetail/9e780c52-baf5-4020-b453-bc4510579559/8013212027",
+      "exam_codes": [
+        "101",
+        "201",
+        "301",
+        "408"
+      ],
+      "directions": [
+        "计算机应用技术",
+        "计算机系统结构",
+        "计算机软件与理论"
+      ],
+      "tuition": null,
+      "years": null,
+      "seats": null,
+      "machine_share": null,
+      "history": [
+        {
+          "year": 2024,
+          "cutoff": {
+            "total": 312,
+            "subjects": [
+              37,
+              37,
+              67,
+              80
+            ]
+          },
+          "cutoff_scope": "普通计划学术型统一线",
+          "comparable_exams": null,
+          "mixed_scope": true,
+          "aggregate_entered": {
+            "scope": "普通计划全专业",
+            "initial": {
+              "n": 143,
+              "mean": 345.85,
+              "median": 342,
+              "min": 312,
+              "max": 415,
+              "q75": 361.0
+            }
+          },
+          "aggregate_admitted": {
+            "scope": "普通计划学术型",
+            "initial": {
+              "n": 22,
+              "mean": 340.23,
+              "median": 332.5,
+              "min": 312.0,
+              "max": 387.0,
+              "q75": 354.25
+            },
+            "retake": {
+              "n": 22,
+              "mean": 90.45,
+              "median": 91.0,
+              "min": 84.0,
+              "max": 95.0,
+              "q75": 92.75
+            },
+            "overall": {
+              "n": 22,
+              "mean": 79.41,
+              "median": 79.0,
+              "min": 73.0,
+              "max": 85.0,
+              "q75": 81.0
+            }
+          },
+          "source_files": [
+            "分数线2024.pdf",
+            "复试名单2024.pdf",
+            "拟录取名单2024.pdf"
+          ],
+          "note": "312 为普通计划学术型统一线。入围名单 143 人为普通计划跨专业汇总，拟录取名单仅能识别 22 名普通计划学术型考生。081200 单独样本和初试科目待核实。"
+        },
+        {
+          "year": 2025,
+          "cutoff": {
+            "total": 340,
+            "subjects": [
+              34,
+              34,
+              90,
+              90
+            ]
+          },
+          "comparable_exams": [
+            "101",
+            "201",
+            "301",
+            "408"
+          ],
+          "mixed_scope": false,
+          "admitted": {
+            "initial": {
+              "n": 38,
+              "mean": 361.58,
+              "median": 360.5,
+              "min": 340.0,
+              "max": 392.0,
+              "q75": 372.0
+            },
+            "retake": {
+              "n": 38,
+              "mean": 80.85,
+              "median": 80.425,
+              "min": 72.06,
+              "max": 87.69,
+              "q75": 83.8
+            },
+            "overall": {
+              "n": 38,
+              "mean": 76.58,
+              "median": 76.865,
+              "min": 70.93,
+              "max": 82.94,
+              "q75": 77.7975
+            }
+          },
+          "confirmed_entered_subset": {
+            "scope": "可从 081200 拟录取名单与复试名单交叉确认的入围考生",
+            "initial": {
+              "n": 38,
+              "mean": 361.58,
+              "median": 360.5,
+              "min": 340,
+              "max": 392,
+              "q75": 372.0
+            }
+          },
+          "aggregate_entered": {
+            "scope": "全部学术型",
+            "initial": {
+              "n": 41,
+              "mean": 359.88,
+              "median": 360,
+              "min": 310,
+              "max": 392,
+              "q75": 372.0
+            }
+          },
+          "alternative_cutoff": {
+            "total": 311,
+            "subjects": [
+              34,
+              34,
+              74,
+              90
+            ],
+            "status": "历年汇总页与当年公告口径未对齐"
+          },
+          "source_files": [
+            "分数线2025.pdf",
+            "复试名单2025.pdf",
+            "拟录取名单2025.pdf",
+            "2025 年专业目录.pdf"
+          ],
+          "sources": {
+            "当年复试公告": "https://ict.cas.cn/yjsjy/zsxx/sszs/202503/t20250317_7559803.html",
+            "国科大历年汇总（311）": "https://admission.ucas.ac.cn/Assistant/FractionLinePydw/79e1e9fe-31f8-43c7-9b72-3d2e11c95a52?dwid=80132"
+          },
+          "note": "按研究所当年公告采用 340 分。国科大历年汇总页的 311 分保留为待对齐来源。复试名单只标学术型，41 人为该类型汇总。38 名 081200 拟录取考生与复试名单逐条对上，剩余入围者的专业归属无法由名单确定。"
+        },
+        {
+          "year": 2026,
+          "cutoff": {
+            "total": 310,
+            "subjects": [
+              35,
+              35,
+              80,
+              80
+            ]
+          },
+          "comparable_exams": [
+            "101",
+            "201",
+            "301",
+            "408"
+          ],
+          "mixed_scope": true,
+          "entered": {
+            "initial": {
+              "n": 67,
+              "mean": 353.34,
+              "median": 350,
+              "min": 312,
+              "max": 413,
+              "q75": 375.0
+            }
+          },
+          "admitted": {
+            "initial": {
+              "n": 56,
+              "mean": 361.48,
+              "median": 362.0,
+              "min": 313.0,
+              "max": 413.0,
+              "q75": 382.25
+            },
+            "retake": {
+              "n": 56,
+              "mean": 84.18,
+              "median": 83.93,
+              "min": 73.56,
+              "max": 93.42,
+              "q75": 87.11
+            },
+            "overall": {
+              "n": 56,
+              "mean": 78.24,
+              "median": 78.065,
+              "min": 71.8,
+              "max": 86.97,
+              "q75": 81.32
+            }
+          },
+          "list_match": {
+            "matched_by_name_and_initial_total": 53,
+            "admitted_sample": 56
+          },
+          "source_files": [
+            "分数线2026.pdf",
+            "复试名单2026.pdf",
+            "统招拟录取名单2026.pdf",
+            "拟录取名单补录2026.pdf"
+          ],
+          "sources": {
+            "当年复试公告": "https://ict.cas.cn/yjsjy/zsxx/sszs/202603/t20260325_8175600.html",
+            "初试科目公告": "https://ict.cas.cn/yjsjy/zsxx/sszs/202507/t20250707_7881029.html",
+            "国科大历年汇总": "https://admission.ucas.ac.cn/Assistant/FractionLinePydw/79e1e9fe-31f8-43c7-9b72-3d2e11c95a52?dwid=80132"
+          },
+          "note": "081200 普通计划名单中，56 名拟录取者有 53 人能按姓名和初试总分与入围表对上。本部与代招培养单位归属未逐人标注。单独补录的是 085404 计算机技术。"
+        }
+      ]
+    },
+    {
+      "id": "sustech-081200",
+      "name": "南方科技大学 · 计算机科学与工程系",
+      "major": "081200",
+      "mode": "全日制学硕",
+      "city": null,
+      "location_label": "深圳（院校所在地）",
+      "current_catalog_verified": false,
+      "catalog_source": "https://yz.chsi.com.cn/zsgs/zsjz/detail.action?schCode=14325&zsgsId=3555718122",
+      "exam_codes": [
+        "101",
+        "201",
+        "301",
+        "408"
+      ],
+      "directions": null,
+      "tuition": null,
+      "years": null,
+      "seats": null,
+      "machine_share": null,
+      "past_tuition": 24000,
+      "past_years": 3,
+      "past_machine_share": 50,
+      "history": [
+        {
+          "year": 2024,
+          "note": "已查到院系细则，所列招生专业为电子科学与技术及电子信息。本专业的同口径统计留空。",
+          "sources": {
+            "复试细则": "https://cse.sustech.edu.cn/graduate/3757.html",
+            "拟录取公示": "https://cse.sustech.edu.cn/notices/1830.html"
+          }
+        },
+        {
+          "year": 2025,
+          "cutoff": {
+            "total": 309,
+            "subjects": [
+              34,
+              34,
+              51,
+              51
+            ]
+          },
+          "comparable_exams": null,
+          "entered": {
+            "initial": {
+              "n": 22,
+              "mean": 331.41,
+              "median": 329.0,
+              "min": 309,
+              "max": 380,
+              "q75": 337.5
+            }
+          },
+          "admitted": {
+            "initial": {
+              "n": 10,
+              "mean": 337.4,
+              "median": 334.0,
+              "min": 311.0,
+              "max": 380.0,
+              "q75": 344.0
+            },
+            "retake": {
+              "n": 10,
+              "mean": 80.69,
+              "median": 79.05,
+              "min": 67.1,
+              "max": 94.8,
+              "q75": 83.85
+            }
+          },
+          "sources": {
+            "复试细则及入围名单": "https://cse.sustech.edu.cn/graduate/3764.html",
+            "拟录取公示": "https://cse.sustech.edu.cn/notices/3598.html"
+          },
+          "note": "公示为计算机科学与技术一志愿。初试目录中的英语、数学具体科目代码待复核。"
+        },
+        {
+          "year": 2026,
+          "cutoff": {
+            "total": 313,
+            "subjects": [
+              35,
+              35,
+              53,
+              53
+            ]
+          },
+          "comparable_exams": [
+            "101",
+            "201",
+            "301",
+            "408"
+          ],
+          "mixed_scope": true,
+          "entered": {
+            "initial": {
+              "n": 30,
+              "mean": 347.57,
+              "median": 346.0,
+              "min": 313,
+              "max": 398
+            }
+          },
+          "admitted": {
+            "initial": {
+              "n": 18,
+              "mean": 359.17,
+              "median": 362.5,
+              "min": 321,
+              "max": 398
+            },
+            "retake": {
+              "n": 18,
+              "mean": 88.71,
+              "median": 88.5,
+              "min": 81.7,
+              "max": 96.3
+            }
+          },
+          "sources": {
+            "复试细则及入围名单": "https://cse.sustech.edu.cn/graduate/3754.html",
+            "拟录取公示": "https://cse.sustech.edu.cn/notices/3766.html",
+            "初试目录": "https://gs.sustech.edu.cn/static/upload/file/20250919/17582451522008.pdf"
+          },
+          "note": "入围排除 3 名免初试，拟录取包含 3 名校企联培。复试满分 100。"
+        }
+      ]
+    }
+  ],
+  "ict_supplement_2026": {
+    "major_code": "085404",
+    "major_name": "计算机技术",
+    "initial_publication": {
+      "initial": {
+        "n": 52,
+        "mean": 375.65,
+        "median": 379.0,
+        "min": 323.0,
+        "max": 441.0,
+        "q75": 392.0
+      },
+      "retake": {
+        "n": 52,
+        "mean": 83.88,
+        "median": 83.88,
+        "min": 74.32,
+        "max": 91.5,
+        "q75": 86.455
+      },
+      "overall": {
+        "n": 52,
+        "mean": 79.5,
+        "median": 79.575,
+        "min": 73.56,
+        "max": 89.15,
+        "q75": 82.065
+      }
+    },
+    "including_supplement": {
+      "initial": {
+        "n": 53,
+        "mean": 374.89,
+        "median": 377.0,
+        "min": 323.0,
+        "max": 441.0,
+        "q75": 392.0
+      },
+      "retake": {
+        "n": 53,
+        "mean": 83.81,
+        "median": 83.8,
+        "min": 74.32,
+        "max": 91.5,
+        "q75": 86.4
+      },
+      "overall": {
+        "n": 53,
+        "mean": 79.39,
+        "median": 79.56,
+        "min": 73.52,
+        "max": 89.15,
+        "q75": 82.02
+      }
+    },
+    "additional_count": 1,
+    "source_files": [
+      "统招拟录取名单2026.pdf",
+      "拟录取名单补录2026.pdf"
+    ]
+  }
+}

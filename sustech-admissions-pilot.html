@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>择校量化试点 · 南科大 081200</title>
+<style>
+:root{color-scheme:light;--bg:#f3f2ec;--ink:#152b2a;--muted:#50645e;--line:#d8e2d9;--accent:#146654;--panel:#fff;--green:#edf5ee;--warn:#fff2db}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,"Microsoft YaHei","PingFang SC",sans-serif}main{max-width:1150px;margin:auto;padding:28px 24px 50px}header{background:#183b35;color:#fff;padding:25px 28px;border-radius:18px}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(25px,4.4vw,40px);line-height:1.23;margin-bottom:9px}h2{font-size:21px;margin-bottom:12px}h3{font-size:16px;margin-bottom:9px}header p{margin:0;color:#d4ebe1}.historical{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 5px}.metric,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px}.metric{padding:12px 14px}.metric span,.metric small,.muted{font-size:13px;color:var(--muted)}.metric strong{display:block;font-size:25px;font-variant-numeric:tabular-nums}.scope{margin:8px 2px 18px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:start}.panel{padding:20px;min-width:0}.panel+.panel,.stack{margin-top:0}.buttons{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}button,input,select{font:inherit}button{border:1px solid var(--line);background:var(--green);color:var(--ink);border-radius:8px;padding:6px 9px;cursor:pointer}button:hover{background:#d9eee4}input,select{width:100%;min-width:0;border:1px solid #a6b9af;border-radius:8px;background:white;color:var(--ink);padding:7px 8px}label{display:grid;gap:4px;font-size:13px;font-weight:650;min-width:0}fieldset{border:0;margin:0 0 12px;padding:0;min-width:0}legend{font-weight:700;margin-bottom:7px}input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #28745e;outline-offset:2px}input[type=range]{padding:0;accent-color:var(--accent)}.four,.two{display:grid;gap:9px}.four{grid-template-columns:repeat(4,minmax(0,1fr))}.two{grid-template-columns:1fr 1fr}.preferences{border-top:1px solid var(--line);padding-top:13px;margin-top:14px}.preferences label{grid-template-columns:1fr 96px;align-items:center;margin-bottom:7px}.badge{padding:11px 13px;border-radius:10px;background:var(--green);font-weight:750;margin-bottom:12px}.badge[data-type=warning]{background:var(--warn)}.report{margin:0 0 13px;padding-left:20px}.report li{margin:5px 0}.table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.table th,.table td{padding:7px 4px;text-align:left;border-bottom:1px solid var(--line)}details{margin-top:15px;padding:12px 15px;background:var(--panel);border:1px solid var(--line);border-radius:10px}summary{cursor:pointer;font-weight:700}details p,details ul{margin:8px 0}.sources{margin-top:13px;font-size:13px;display:flex;gap:8px 15px;flex-wrap:wrap}a{color:var(--accent)}[hidden]{display:none!important}
+@media(max-width:800px){.layout{grid-template-columns:1fr}}@media(max-width:480px){main{padding:14px 12px 25px}header,.panel{padding:15px}.historical{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body><main>
+<header><h1>南科大考研择校量化试点</h1><p>2026 年 · 计算机科学与工程系 · 081200 计算机科学与技术 · 全日制学硕</p></header>
+<section class="historical" aria-label="2026 年公开数据">
+  <div class="metric"><span>官方复试总分线</span><strong id="cutoff"></strong><small>四科线 35 / 35 / 53 / 53</small></div>
+  <div class="metric"><span>入围者初试中位数</span><strong id="short-median"></strong><small id="short-mean"></small></div>
+  <div class="metric"><span>拟录取者初试中位数</span><strong id="admit-median"></strong><small id="admit-mean"></small></div>
+  <div class="metric"><span>基本学制与全程学费</span><strong>3 年</strong><small>约 2.4 万元，仅学费</small></div>
+</section>
+<p class="muted scope">一志愿统考口径。复试入围统计排除 3 名免初试考生。拟录取样本含 3 名校企联培考生。</p>
+<div class="layout">
+<form class="panel" id="profile" novalidate>
+<h2>考生条件</h2>
+<div class="buttons" aria-label="载入模拟考生">
+<button type="button" data-case="baseline">330 分 · 首选深圳</button>
+<button type="button" data-case="budget">330 分 · 预算 2 万</button>
+<button type="button" data-case="subject">330 分 · 英语偏低</button>
+<button type="button" data-case="competitive">365 分 · 匹配样本</button>
+</div>
+<fieldset><legend>同科目限时模考（各科初试分）</legend>
+<div class="four">
+<label>政治<input id="politics" type="number" min="0" max="100" step="1" required></label>
+<label>英语一<input id="english" type="number" min="0" max="100" step="1" required></label>
+<label>数学一<input id="math" type="number" min="0" max="150" step="1" required></label>
+<label>408<input id="408" type="number" min="0" max="150" step="1" required></label>
+</div></fieldset>
+<div class="two">
+<label>已准备科目<select id="exam"><option value="same">101 / 201 / 301 / 408</option><option value="switch">需换科，愿意调整</option><option value="no-switch">需换科，无法调整</option><option value="unknown">尚未确定</option></select></label>
+<label>对深圳的偏好<select id="city"><option value="preferred">首选</option><option value="acceptable">可接受</option><option value="excluded">不接受</option><option value="unknown">尚未确定</option></select></label>
+<label>全程学费上限（元）<input id="budget" type="number" min="0" step="1" placeholder="可留空"></label>
+<label>最长学制（年）<input id="length" type="number" min="1" max="10" step="1" placeholder="可留空"></label>
+<label>希望机试占复试比重<input id="machine" type="range" min="0" max="100" step="5" value="70" aria-describedby="machine-label"><span id="machine-label"></span></label>
+</div>
+<div class="preferences">
+<h3>你愿意用多少分差换取这些条件？</h3>
+<p class="muted">假设两个项目都满足你的底线。填入你为每项改善最多愿意接受的历史初试竞争位置差（分）。示例填了 8、6、4 分，可自行调整。</p>
+<label>从可接受城市换到首选城市<input id="w-city" type="number" min="0" max="50" step="1" required></label>
+<label>从刚好够学费提高到节省预算 20%<input id="w-fee" type="number" min="0" max="50" step="1" required></label>
+<label>机试占比从差 50 个百分点变为刚好匹配<input id="w-format" type="number" min="0" max="50" step="1" required></label>
+</div>
+</form>
+<section class="panel" aria-labelledby="result-title">
+<h2 id="result-title">模拟建议</h2>
+<p class="badge" id="status" role="status"></p>
+<ul class="report" id="reasons"></ul>
+<h3>取舍对应的参考权重</h3>
+<table class="table"><thead><tr><th>项目条件</th><th>权重</th><th>本项目表现</th></tr></thead><tbody id="weights"></tbody></table>
+<p class="muted" id="index" style="margin:10px 0 0"></p>
+</section>
+</div>
+<details><summary>现在 15 道题怎么接入</summary>
+<ul>
+<li>第 2、5、6 题确定跨考、专业代码和学位类型。有明确限制时进入筛选。本试点固定在 081200 全日制学硕。</li>
+<li>第 4 题细化为期望机试占比，与公开复试权重算差值。第 10、11 题保留院校类型和择校重点，再用实际取舍追问得到偏好权重。</li>
+<li>第 7、8、13 题结合备考计划提示补科、预算和训练投入。预算上限、最长学制、城市底线需要直接补问。</li>
+<li>第 1、3 题提供复试准备线索。第 9、12 题保留层次与职业目标。第 14、15 题待同口径报考人数和统考名额齐全后使用。</li>
+</ul></details>
+<details><summary>计算规则与适用范围</summary>
+<ul>
+<li>学费、学制、城市底线和能否换科是筛选条件。总分和单科线用于判读往年成绩。需要换科时，要有新科目的模考分才能继续做历史对照。</li>
+<li>初试改善的基准取入围和拟录取初试中位数之差。每项权重是其等价分差占四项等价分差总和的比例。指数展示相对匹配程度。</li>
+<li>初试匹配在两个中位数之间按比例计算，区间外记为 0 或 100。城市按可接受、首选记 0 或 100。学费按预算余量从 0% 到 20% 换算，超出部分封顶。复试形式按机试占比与偏好相差 50 至 0 个百分点换算。</li>
+<li>指数只在条件已知且满足、达到历史总分和单科线时显示。单校单年只能验证规则和权重的敏感度。模型需要多个可比项目和真实考生取舍才能校准。</li>
+<li>官网综合成绩权重为初试 70%、机试 15%、面试 15%。实际培养校区和项目就业去向待核实。拟录取最低初试分 321，最低综合成绩 71.30，均为历史名单统计。</li>
+</ul></details>
+<div class="sources" id="sources" aria-label="官方来源"></div>
+</main>
+<script type="application/json" id="project-data">{
+  "program": {
+    "year": 2026,
+    "institution": "南方科技大学",
+    "department": "计算机科学与工程系",
+    "major_code": "081200",
+    "major_name": "计算机科学与技术",
+    "degree": "学术型",
+    "study_mode": "全日制",
+    "length_years": 3,
+    "tuition_per_year": 8000,
+    "tuition_total": 24000,
+    "institution_city": "深圳",
+    "training_campus": null,
+    "industry_outcomes": null,
+    "exam_codes": [
+      "101",
+      "201",
+      "301",
+      "408"
+    ],
+    "initial_weight": 0.7,
+    "retake_weight": 0.3,
+    "machine_weight": 0.15,
+    "interview_weight": 0.15,
+    "source_cutoff": "https://cse.sustech.edu.cn/graduate/3754.html",
+    "source_admit": "https://cse.sustech.edu.cn/uploads/file/20260407/1775526524387443.pdf",
+    "source_catalog": "https://gs.sustech.edu.cn/static/upload/file/20250919/17582451522008.pdf",
+    "source_tuition": "https://business.sustech.edu.cn/mba/web/toastDetail.php?id=29"
+  },
+  "cutoff": {
+    "total": 313,
+    "politics": 35,
+    "english": 35,
+    "math": 53,
+    "408": 53
+  },
+  "shortlist": {
+    "n": 30,
+    "total": {
+      "n": 30,
+      "mean": 347.57,
+      "median": 346.0,
+      "min": 313,
+      "max": 398
+    },
+    "politics": {
+      "n": 30,
+      "mean": 70.2,
+      "median": 71.0,
+      "min": 57,
+      "max": 82
+    },
+    "english": {
+      "n": 30,
+      "mean": 68.43,
+      "median": 70.0,
+      "min": 43,
+      "max": 83
+    },
+    "math": {
+      "n": 30,
+      "mean": 110.07,
+      "median": 110.5,
+      "min": 81,
+      "max": 139
+    },
+    "408": {
+      "n": 30,
+      "mean": 98.87,
+      "median": 96.0,
+      "min": 70,
+      "max": 124
+    }
+  },
+  "admit": {
+    "n": 18,
+    "industry_joint_training_count": 3,
+    "initial": {
+      "n": 18,
+      "mean": 359.17,
+      "median": 362.5,
+      "min": 321,
+      "max": 398
+    },
+    "retake": {
+      "n": 18,
+      "mean": 88.71,
+      "median": 88.5,
+      "min": 81.7,
+      "max": 96.3
+    },
+    "overall": {
+      "n": 18,
+      "mean": 76.89,
+      "median": 76.94,
+      "min": 71.3,
+      "max": 84.61
+    }
+  },
+  "definitions": {
+    "shortlist": "官网复试细则表格中有初试总分和四科成绩的普通一志愿复试考生",
+    "admit": "官网拟录取 PDF 中列出的普通一志愿拟录取记录，按录取表统计",
+    "excluded": "免初试、招生计划单列或未形成完整分数记录的记录未计入",
+    "limitations": "只代表 2026 年单个专业、单个院系和单一招生口径，不是下一年录取概率"
+  }
+}</script>
+<script>
+"use strict";
+const project = JSON.parse(document.getElementById("project-data").textContent);
+const form = document.getElementById("profile");
+const el = (id) => document.getElementById(id);
+const subjects = [["politics", "政治"], ["english", "英语一"], ["math", "数学一"], ["408", "408"]];
+const presets = {
+  baseline: { scores: [65, 65, 100, 100], budget: 30000 },
+  budget: { scores: [65, 65, 100, 100], budget: 20000 },
+  subject: { scores: [65, 34, 116, 115], budget: 30000 },
+  competitive: { scores: [75, 75, 110, 105], budget: 30000 },
+};
+const initialRange = project.admit.initial.median - project.shortlist.total.median;
+const clamp = (number) => Math.max(0, Math.min(100, number));
+const signed = (number) => number > 0 ? "+" + number : String(number);
+const money = (number) => number.toLocaleString("zh-CN");
+
+function sourceLink(text, url) {
+  const link = document.createElement("a");
+  link.textContent = text;
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  el("sources").append(link);
+}
+
+function renderFacts() {
+  el("cutoff").textContent = project.cutoff.total + " 分";
+  el("short-median").textContent = project.shortlist.total.median + " 分";
+  el("short-mean").textContent = "均分 " + project.shortlist.total.mean + " · " + project.shortlist.n + " 人";
+  el("admit-median").textContent = project.admit.initial.median + " 分";
+  el("admit-mean").textContent = "均分 " + project.admit.initial.mean + " · " + project.admit.n + " 人";
+  sourceLink("南科大复试细则与入围名单", project.program.source_cutoff);
+  sourceLink("拟录取公示", "https://cse.sustech.edu.cn/notices/3766.html");
+  sourceLink("招生专业目录", project.program.source_catalog);
+  sourceLink("2026 级学费说明", project.program.source_tuition);
+}
+
+function loadPreset(name) {
+  const candidate = presets[name];
+  subjects.forEach(([id], index) => { el(id).value = candidate.scores[index]; });
+  el("budget").value = candidate.budget;
+  el("length").value = 3;
+  el("exam").value = "same";
+  el("city").value = "preferred";
+  el("machine").value = 70;
+  el("w-city").value = 8;
+  el("w-fee").value = 6;
+  el("w-format").value = 4;
+  update();
+}
+
+function evaluate() {
+  const scores = subjects.map(([id]) => el(id).valueAsNumber);
+  const total = scores.reduce((sum, score) => sum + score, 0);
+  const budget = el("budget").valueAsNumber;
+  const length = el("length").valueAsNumber;
+  const exam = el("exam").value;
+  const city = el("city").value;
+  const machineGap = Math.abs(el("machine").valueAsNumber - 50);
+  const costs = project.program.tuition_total;
+  const costRoom = budget - costs;
+  const validScores = subjects.every(([id]) => el(id).validity.valid);
+  const comparable = validScores && exam === "same";
+  const feeKnown = !el("budget").validity.badInput && el("budget").validity.valid && Number.isFinite(budget);
+  const lengthKnown = el("length").validity.valid && Number.isFinite(length);
+  const lowSubjects = comparable ? subjects.filter(([id], index) => scores[index] < project.cutoff[id]) : [];
+  const passes = comparable && total >= project.cutoff.total && !lowSubjects.length;
+  const blocked = [];
+  if (feeKnown && costRoom < 0) blocked.push("学费超过预算 " + money(-costRoom) + " 元");
+  if (lengthKnown && length < project.program.length_years) blocked.push("学制超出上限");
+  if (city === "excluded") blocked.push("深圳超出城市接受范围");
+  if (exam === "no-switch") blocked.push("初试科目不匹配且无法换科");
+
+  let title = "待补充条件";
+  if (blocked.length) title = "超出报考筛选条件";
+  else if (comparable && !passes) title = "历史参考 · 未达到 2026 年复试线";
+  else if (passes && total < project.shortlist.total.median) title = "历史参考 · 达线但低于入围中位数";
+  else if (passes && total < project.admit.initial.median) title = "历史参考 · 达到入围中位数";
+  else if (passes) title = "历史参考 · 达到拟录取中位数";
+
+  const reasons = [...blocked];
+  if (comparable) {
+    const short = project.shortlist.total.median;
+    const admitted = project.admit.initial.median;
+    reasons.push("初试 " + total + " 分，较复试总分线 " + signed(total - project.cutoff.total) + " 分，较入围中位数 " + signed(total - short) + " 分，较拟录取中位数 " + signed(total - admitted) + " 分。");
+    reasons.push(lowSubjects.length
+      ? lowSubjects.map(([id, name]) => name + "差 " + (project.cutoff[id] - el(id).valueAsNumber) + " 分").join("、") + "，单科未达线。"
+      : "四门单科均达到当年要求。");
+  } else if (exam !== "no-switch") {
+    reasons.push("请补充同一套初试科目的有效模考成绩，再对照历史分数。");
+  }
+  if (feeKnown && costRoom >= 0) reasons.push("全程学费比上限低 " + money(costRoom) + " 元。");
+  if (!feeKnown) reasons.push("全程学费上限待填写。");
+  if (!lengthKnown) reasons.push("最长可接受学制待填写。");
+  if (city === "unknown") reasons.push("深圳接受度待确定。");
+  reasons.push("机试在复试中占 50%，与期望相差 " + machineGap + " 个百分点。");
+
+  const metrics = [
+    {name:"初试位置", exchange:initialRange, fit:comparable ? clamp(100 * (total - project.shortlist.total.median) / initialRange) : null},
+    {name:"城市", exchange:el("w-city").valueAsNumber, fit:{preferred:100, acceptable:0}[city] ?? null},
+    {name:"学费", exchange:el("w-fee").valueAsNumber, fit:feeKnown && budget > 0 ? clamp(100 * costRoom / (0.2 * budget)) : null},
+    {name:"复试形式", exchange:el("w-format").valueAsNumber, fit:clamp(100 - 2 * machineGap)},
+  ];
+  const weightsValid = ["w-city", "w-fee", "w-format"].every((id) => el(id).validity.valid);
+  const weightSum = metrics.reduce((sum, metric) => sum + metric.exchange, 0);
+  const complete = metrics.every((metric) => metric.exchange === 0 || metric.fit !== null);
+  const index = passes && !blocked.length && feeKnown && lengthKnown && city !== "unknown" && weightsValid && complete
+    ? metrics.reduce((sum, metric) => sum + metric.exchange * (metric.fit ?? 0), 0) / weightSum
+    : null;
+  return { title, reasons, metrics, weightsValid, weightSum, index, warning: Boolean(blocked.length || !passes) };
+}
+
+function update() {
+  const result = evaluate();
+  el("machine-label").textContent = "期望 " + el("machine").value + "%";
+  el("status").textContent = result.title;
+  el("status").dataset.type = result.warning ? "warning" : "normal";
+  el("reasons").replaceChildren();
+  for (const reason of result.reasons) {
+    const item = document.createElement("li");
+    item.textContent = reason;
+    el("reasons").append(item);
+  }
+  const body = el("weights");
+  body.replaceChildren();
+  for (const metric of result.metrics) {
+    const row = body.insertRow();
+    row.insertCell().textContent = metric.name;
+    row.insertCell().textContent = result.weightsValid ? (100 * metric.exchange / result.weightSum).toFixed(1) + "%" : "待填写";
+    row.insertCell().textContent = metric.fit === null ? "待核实或不适用" : Math.round(metric.fit) + " / 100";
+  }
+  el("index").textContent = result.index === null
+    ? "综合匹配指数待筛选条件和历史成绩对照通过后显示。"
+    : "综合匹配指数 " + result.index.toFixed(1) + " / 100（用于择校取舍）";
+}
+
+form.addEventListener("input", update);
+form.addEventListener("submit", (event) => event.preventDefault());
+document.querySelectorAll("[data-case]").forEach((button) => {
+  button.addEventListener("click", () => loadPreset(button.dataset.case));
+});
+renderFacts();
+loadPreset("baseline");
+</script>
+</body>
+</html>
