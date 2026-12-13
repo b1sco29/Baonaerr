@@ -1,101 +1,280 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="blue">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3f3ef">
+  <meta name="theme-color" content="#f1f5fc">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("baonaerr-theme") || localStorage.getItem("baonaerr-preview-theme");
+      if (["blue", "clay", "night"].includes(savedTheme)) document.documentElement.dataset.theme = savedTheme;
+    } catch {}
+  </script>
   <title>报哪儿 · Baonaerr</title>
   <style>
     :root {
       color-scheme: light;
-      --canvas: #f3f3ef;
+      --canvas: #f1f5fc;
       --paper: #fff;
-      --ink: #20243b;
-      --muted: #5e6277;
-      --line: #e5e5ef;
-      --purple: #5143a0;
-      --purple-ink: #3b297e;
-      --lavender: #eeeafd;
-      --mint: #d7f2e6;
-      --dark: #27243f;
-      --font: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      --ink: #142746;
+      --muted: #556983;
+      --line: #dbe4f1;
+      --stroke: #bacbe1;
+      --accent: #2555db;
+      --hover: #1944bb;
+      --on-accent: #fff;
+      --tint: #eaf1ff;
+      --soft: #f6f9ff;
+      --art: none;
+      --danger: #ae3349;
+      --good: #087357;
+      --shadow: 0 10px 35px #1238780a, 0 2px 6px #12387804;
+      --ease: cubic-bezier(.18,.78,.22,1);
+      --font: Inter, "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+    }
+    @media screen {
+      :root[data-theme="clay"] {
+        --canvas: #f7efe6;
+        --paper: #fffdf9;
+        --ink: #3d2520;
+        --muted: #785c4e;
+        --line: #ebdbce;
+        --stroke: #d4b9a6;
+        --accent: #af401c;
+        --hover: #8c3016;
+        --tint: #fcebdd;
+        --soft: #fff7ee;
+        --art: hue-rotate(159deg) saturate(.8);
+        --danger: #b1254e;
+        --good: #22654e;
+        --shadow: 0 10px 35px #6129130a, 0 2px 6px #61291304;
+      }
+      :root[data-theme="night"] {
+        color-scheme: dark;
+        --canvas: #0e191e;
+        --paper: #17262c;
+        --ink: #ecf6f3;
+        --muted: #aec4c6;
+        --line: #31474e;
+        --stroke: #547079;
+        --accent: #83e4c6;
+        --hover: #acf5da;
+        --on-accent: #0f2b26;
+        --tint: #20413e;
+        --soft: #1c3036;
+        --art: invert(1) hue-rotate(131deg) saturate(.55);
+        --danger: #ffadad;
+        --good: #93edb9;
+        --shadow: 0 12px 40px #0002;
+      }
+    }
+    body { -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    * { accent-color: var(--accent); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .shell { max-width: 1184px; margin: auto; padding: 0 32px 32px; }
+    .topbar, .brand, .appearance, .motion, .themes, .question-meta, .progress-row {
+      display: flex;
+      align-items: center;
+    }
+    .topbar, .question-meta, .progress-row { justify-content: space-between; }
+    .topbar { min-height: 86px; gap: 12px; }
+    .brand { gap: 10px; font-size: 22px; font-weight: 800; letter-spacing: .02em; }
+    .brand small { color: var(--muted); font-weight: 600; font-size: 15px; letter-spacing: -.025em; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      background: var(--accent);
+      border-radius: 12px;
+      box-shadow: inset 0 1px 0 #ffffff40;
+    }
+    .brand-mark::before {
+      content: "";
+      background: var(--on-accent);
+      width: 24px;
+      height: 23px;
+      clip-path: polygon(0 42%, 97% 3%, 66% 99%, 45% 66%, 75% 25%, 34% 58%);
+    }
+    .appearance { gap: 20px; }
+    .themes { border: 1px solid var(--line); background: var(--paper); padding: 2px 5px 2px 14px; border-radius: 30px; }
+    .themes span, .motion { font-size: 13px; color: var(--muted); font-weight: 550; }
+    .themes span { min-width: 2em; margin-right: 7px; }
+    .themes button {
+      background: transparent;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 50%;
+    }
+    .themes button::before {
+      content: "";
+      width: 19px;
+      height: 19px;
+      background: var(--swatch);
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1px #80808030;
+      transition: transform .2s var(--ease), box-shadow .2s;
+    }
+    [data-setting="blue"] { --swatch: #3565e6; }
+    [data-setting="clay"] { --swatch: #d76537; }
+    [data-setting="night"] { --swatch: linear-gradient(130deg,#1c3940 54%,#86dabc 55%); }
+    .themes button[aria-pressed="true"]::before { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--accent); }
+    .motion { gap: 8px; cursor: pointer; min-height: 38px; }
+    .motion input {
+      appearance: none;
+      width: 32px;
+      height: 19px;
+      background: var(--muted);
+      border-radius: 20px;
+      padding: 3px;
+      margin: 0;
+      cursor: pointer;
+    }
+    .motion input::before {
+      content: "";
+      display: block;
+      width: 13px;
+      height: 13px;
+      background: var(--paper);
+      border-radius: 50%;
+      transition: transform .22s var(--ease);
+    }
+    .motion input:disabled { cursor: default; }
+    .motion input:checked { background: var(--accent); }
+    .motion input:checked::before { transform: translateX(13px); }
+    .layout { display: grid; grid-template-columns: 294px minmax(0, 1fr); align-items: start; gap: 24px; }
+    .layout > div { min-width: 0; }
+    .rail, .panel {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .rail { overflow: hidden; padding: 26px 19px 0; }
+    .rail h1 { margin: 0; font-size: 21px; font-weight: 750; }
+    .progress-row { margin: 0 6px 14px; font-variant-numeric: tabular-nums; }
+    #progress-label { color: var(--accent); font-size: 14px; font-weight: 650; }
+    progress {
+      width: calc(100% - 12px);
+      height: 6px;
+      display: block;
+      overflow: hidden;
+      appearance: none;
+      margin: 0 6px 21px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--line);
+    }
+    progress::-webkit-progress-bar { background: var(--line); }
+    progress::-webkit-progress-value { background: var(--accent); border-radius: 6px; transition: width .34s var(--ease); }
+    progress::-moz-progress-bar { background: var(--accent); }
+    .stages { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+    .stage {
+      display: flex;
+      position: relative;
+      align-items: center;
+      gap: 13px;
+      width: 100%;
+      min-height: 46px;
+      padding: 8px 12px;
+      border: 0;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 550;
+      text-align: left;
+    }
+    .stage-short { display: none; }
+    .stage:disabled { cursor: default; color: var(--muted); }
+    .stage:not(:disabled):not([aria-current]):hover { background: var(--soft); }
+    .stage[aria-current="step"] { background: var(--tint); color: var(--accent); font-weight: 750; }
+    .stage-number {
+      display: grid;
+      place-items: center;
+      flex: 0 0 26px;
+      height: 26px;
+      border-radius: 50%;
+      color: var(--muted);
+      border: 1px solid var(--stroke);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .stage[aria-current] .stage-number, .stage[data-done="true"] .stage-number {
+      color: var(--on-accent); background: var(--accent); border-color: transparent;
+    }
+    .campus {
+      background: linear-gradient(transparent,var(--tint));
+      margin: 19px -19px 0;
+      overflow: hidden;
+    }
+    .campus img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; filter: var(--art); }
+    [data-theme="night"] .campus img { mix-blend-mode: screen; }
+    .panel { min-height: 510px; padding: clamp(28px,3.25vw,44px); }
+    .question-meta { gap: 12px; margin-bottom: 14px; }
+    .kicker { color: var(--accent); font-size: 14px; font-weight: 650; margin: 0 0 8px; }
+    .question-meta .kicker { margin: 0; }
+    .step-note { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+    @media (min-width: 851px) and (min-height: 710px) {
+      .rail { position: sticky; top: 18px; }
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--canvas); color: var(--ink); font-family: var(--font); line-height: 1.6; }
     button, input, select { font: inherit; }
     button { cursor: pointer; }
-    button:focus-visible, input:focus-visible, select:focus-visible, label:has(input:focus-visible) { outline: 3px solid #7663ce; outline-offset: 3px; }
+    button:focus-visible, input:focus-visible, select:focus-visible, label:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
     [hidden] { display: none !important; }
-    .shell { max-width: 1192px; margin: 0 auto; padding: 26px 32px 48px; }
-    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 27px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 15px; letter-spacing: .03em; }
-    .brand-mark { display: grid; align-content: center; gap: 3px; width: 32px; height: 32px; padding: 7px; background: var(--dark); border-radius: 9px; }
-    .brand-mark i { height: 2px; background: var(--mint); border-radius: 2px; }
-    .brand-mark i:nth-child(2) { width: 75%; }
-    .brand-mark i:nth-child(3) { width: 49%; }
-    .step-note { color: var(--muted); font-size: 13px; }
-    .layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); align-items: start; gap: 24px; }
-    .rail { color: #f4f1ff; background: var(--dark); padding: 31px 24px 24px; border-radius: 25px; }
-    .rail h1 { font-size: clamp(25px, 3vw, 32px); line-height: 1.24; margin: 0 0 10px 4px; }
-    .rail-intro { margin: 0 0 25px 4px; color: #d2cbe7; font-size: 13px; }
-    .progress-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #e1dbf2; font-size: 12px; margin: 0 4px 8px; }
-    progress { display: block; appearance: none; width: calc(100% - 8px); height: 6px; border: 0; border-radius: 10px; overflow: hidden; margin: 0 4px 23px; background: #49435f; color: var(--mint); }
-    progress::-webkit-progress-bar { background: #49435f; }
-    progress::-webkit-progress-value { background: var(--mint); }
-    progress::-moz-progress-bar { background: var(--mint); }
-    .stages { padding: 0; margin: 0; list-style: none; display: grid; gap: 4px; }
-    .stage { display: flex; gap: 12px; align-items: center; width: 100%; padding: 8px 9px; border: 1px solid transparent; border-radius: 11px; background: transparent; color: #e4ddf3; text-align: left; font-size: 13px; }
-    .stage:disabled { cursor: default; color: #bbb4cd; }
-    .stage:not(:disabled):hover { background: #3b3555; }
-    .stage[aria-current="step"] { background: #443963; border-color: #655786; color: #fff; }
-    .stage-number { flex: 0 0 26px; height: 26px; border-radius: 50%; border: 1px solid #766e8c; display: grid; place-items: center; font-size: 10px; font-variant-numeric: tabular-nums; }
-    .stage[data-done="true"] .stage-number { background: var(--mint); border-color: var(--mint); color: var(--dark); }
-    .panel { min-height: 550px; border: 1px solid var(--line); border-radius: 25px; background: var(--paper); padding: clamp(26px, 4.3vw, 50px); box-shadow: 0 12px 35px #26223b09; }
-    .kicker { color: var(--purple-ink); font-size: 13px; font-weight: 750; margin: 0 0 13px; }
-    .context { border-left: 3px solid #a99bdf; padding-left: 13px; margin: 0 0 15px; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+    .context { border-left: 3px solid var(--stroke); padding-left: 13px; margin: 0 0 15px; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
     fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
     legend, .result-title { padding: 0; margin: 0 0 19px; font-size: clamp(23px, 3.15vw, 35px); line-height: 1.38; font-weight: 780; letter-spacing: -.02em; }
     legend:focus, .result-title:focus { outline: none; }
     .hint { color: var(--muted); font-size: 13px; margin: -7px 0 17px; }
-    .options { display: grid; gap: 9px; }
-    .option { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 11px 15px; border: 1px solid var(--line); border-radius: 11px; color: var(--ink); font-size: 15px; cursor: pointer; }
-    .option:hover { border-color: #bdb1e4; background: #faf8ff; }
-    .option:has(input:checked) { border-color: #8170bd; background: var(--lavender); color: var(--purple-ink); }
-    .option input { width: 17px; height: 17px; margin: 0; flex: 0 0 17px; accent-color: var(--purple); }
+    .options { display: grid; gap: 11px; }
+    .option { display: flex; align-items: center; gap: 12px; min-height: 55px; padding: 13px 16px; border: 1px solid var(--line); border-radius: 11px; color: var(--ink); font-size: 15px; cursor: pointer; }
+    @media (hover: hover) {
+      .option:hover { border-color: var(--accent); background: var(--soft); }
+    }
+    .option:has(input:checked) { border-color: var(--accent); background: var(--tint); color: var(--accent); box-shadow: inset 0 0 0 .5px var(--accent); }
+    .option input { width: 17px; height: 17px; margin: 0; flex: 0 0 17px; accent-color: var(--accent); }
     .field-label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
     .field-row { display: flex; align-items: center; gap: 10px; }
-    .field { display: block; width: min(100%, 510px); min-height: 49px; padding: 11px 13px; border: 1px solid #aeabc2; color: var(--ink); background: #fff; border-radius: 10px; }
+    .field { display: block; width: min(100%, 510px); min-height: 49px; padding: 11px 13px; border: 1px solid var(--stroke); color: var(--ink); background: var(--paper); border-radius: 10px; }
     .field[type="number"] { width: 130px; }
-    .field:disabled { background: #f1f0f4; }
+    .field:disabled { background: var(--soft); }
     .undecided { margin-top: 12px; width: fit-content; }
     .check-options { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .check-options .option { min-height: 42px; padding: 8px 11px; }
     .check-options .option input { width: 15px; height: 15px; flex-basis: 15px; }
     .preference-list { display: grid; gap: 7px; }
     .preference-row { display: grid; grid-template-columns: minmax(0, 1fr) 112px; align-items: center; gap: 12px; padding: 8px 10px 8px 13px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
-    .preference-row[data-choice="preferred"] { background: #eef6f0; border-color: #b5d4c0; }
-    .preference-row[data-choice="acceptable"] { background: #f4f1fb; border-color: #d7cdef; }
-    .preference-row[data-choice="excluded"] { background: #fbf0ef; border-color: #e4c7c4; }
+    .preference-row[data-choice="preferred"] { background: color-mix(in srgb, var(--good) 9%, var(--paper)); border-color: color-mix(in srgb, var(--good) 43%, var(--paper)); }
+    .preference-row[data-choice="acceptable"] { background: var(--tint); border-color: var(--stroke); }
+    .preference-row[data-choice="excluded"] { background: color-mix(in srgb, var(--danger) 9%, var(--paper)); border-color: color-mix(in srgb, var(--danger) 43%, var(--paper)); }
     .preference-row label { overflow-wrap: anywhere; }
     .preference-row small { display: block; margin-top: 2px; color: var(--muted); }
-    .preference-select { width: 100%; min-height: 38px; padding: 5px; border: 1px solid #bbb8c8; border-radius: 7px; background: white; color: var(--ink); font-size: 13px; }
+    .preference-select { width: 100%; min-height: 38px; padding: 5px; border: 1px solid var(--stroke); border-radius: 7px; background: var(--paper); color: var(--ink); font-size: 13px; }
     .city-tools { display: grid; gap: 8px; margin-bottom: 12px; }
     .city-tools .field { width: 100%; min-width: 0; }
     .city-tools .preference-row { padding-block: 6px; }
     .choice-field { margin: 8px 0; }
     .choice-field .btn { flex-shrink: 0; }
-    .choice-state { color: var(--purple-ink); min-height: 22px; margin: 5px 0 0; font-size: 13px; }
+    .choice-state { color: var(--accent); min-height: 22px; margin: 5px 0 0; font-size: 13px; }
     .choice-special { margin-top: 10px; }
     .major-search .field, .major-card .field { width: 100%; }
     .catalog-menu { margin: 4px 0 0; padding: 4px; max-height: 245px; overflow: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 11px; box-shadow: 0 7px 20px #26223b16; list-style: none; }
     .catalog-menu li { padding: 8px 10px; border-radius: 7px; cursor: pointer; overflow-wrap: anywhere; }
-    .catalog-menu li:hover, .catalog-menu li[aria-selected="true"] { background: var(--lavender); color: var(--purple-ink); }
+    .catalog-menu li:hover, .catalog-menu li[aria-selected="true"] { background: var(--tint); color: var(--accent); }
     .catalog-menu .empty-option { color: var(--muted); cursor: default; }
     .major-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 38px; margin: 3px 0 12px; }
-    .text-button { background: none; border: 0; border-radius: 4px; padding: 4px 0; color: var(--purple-ink); text-decoration: underline; text-underline-offset: .2em; font-size: 13px; }
+    .text-button { background: none; border: 0; border-radius: 4px; padding: 4px 0; color: var(--accent); text-decoration: underline; text-underline-offset: .2em; font-size: 13px; }
     .major-meta { color: var(--muted); font-size: 13px; margin: 0; overflow-wrap: anywhere; }
     .major-list { display: grid; gap: 10px; }
-    .major-card { min-width: 0; padding: 12px; background: #faf9fd; border: 1px solid var(--line); border-radius: 11px; }
+    .major-card { min-width: 0; padding: 12px; background: var(--soft); border: 1px solid var(--line); border-radius: 11px; }
     .major-card .field-label { margin-top: 9px; }
     .major-card select.field { text-overflow: ellipsis; }
     .major-card .field + .major-meta { margin-top: 6px; }
@@ -105,15 +284,15 @@
     .major-report { margin-bottom: 15px; }
     .major-report h3 { margin: 0 0 7px; font-size: 16px; }
     .major-report p { margin: 4px 0 0; }
-    .major-report a { color: var(--purple-ink); font-size: 13px; }
-    .error { color: #a12642; font-size: 13px; margin: 14px 0 0; }
+    .major-report a { color: var(--accent); font-size: 13px; }
+    .error { color: var(--danger); font-size: 13px; margin: 14px 0 0; }
     .controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; border-top: 1px solid var(--line); margin-top: 28px; padding-top: 20px; }
-    .btn { padding: 10px 17px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 700; }
-    .btn:hover { background: #f5f2ff; }
-    .btn.primary { padding-inline: 21px; color: #fff; background: var(--purple-ink); border-color: var(--purple-ink); }
-    .btn.primary:hover { background: #302068; }
+    .btn { padding: 10px 17px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 700; }
+    @media (hover: hover) { .btn:hover { background: var(--soft); } }
+    .btn.primary { padding-inline: 21px; color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+    @media (hover: hover) { .btn.primary:hover { background: var(--hover); } }
     .controls .primary { margin-left: auto; }
-    .brief { background: #eef7f1; border: 1px solid #d9ece0; border-radius: 15px; padding: 18px 20px; margin-bottom: 15px; }
+    .brief { background: var(--tint); border: 1px solid var(--line); border-radius: 15px; padding: 18px 20px; margin-bottom: 15px; }
     .brief h3, .result-card h3 { margin: 0 0 7px; font-size: 16px; }
     .brief p, .result-card p { margin: 0; overflow-wrap: anywhere; }
     .brief p + p, .result-card p + p { margin-top: 7px; }
@@ -126,23 +305,6 @@
     .review li { color: var(--muted); padding: 5px 0; font-size: 13px; overflow-wrap: anywhere; }
     .review strong { display: block; color: var(--ink); font-weight: 650; }
     .notice { color: var(--muted); font-size: 12px; padding: 0 4px; margin: 14px 0 0; }
-    @media (max-width: 760px) {
-      .shell { padding: 18px 16px 28px; }
-      .topbar { margin-bottom: 16px; }
-      .layout { grid-template-columns: minmax(0, 1fr); gap: 13px; }
-      .rail { border-radius: 18px; padding: 18px 16px 12px; }
-      .rail h1 { font-size: 23px; }
-      .rail-intro { margin-bottom: 13px; }
-      progress { margin-bottom: 11px; }
-      .stages { display: flex; width: 100%; overflow-x: auto; padding: 2px 3px 5px; }
-      .stage { white-space: nowrap; gap: 6px; padding: 5px 7px; font-size: 12px; }
-      .stage-number { flex-basis: 22px; height: 22px; }
-      .panel { min-height: 0; border-radius: 18px; padding: 23px 19px; }
-    }
-    @media (max-width: 480px) {
-      .result-grid { grid-template-columns: 1fr; }
-      .option { font-size: 14px; }
-    }
     @media print {
       body { background: #fff; }
       .topbar, .rail, .controls, .notice, details { display: none !important; }
@@ -150,27 +312,264 @@
       .layout { display: block; }
       .brief, .result-card, .major-card { break-inside: avoid; }
     }
+
+  .institution-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .institution-emblem {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    padding: 2px;
+    object-fit: contain;
+    background: white;
+    border-radius: 6px;
+  }
+  @media (max-width: 480px) {
+    .institution-heading { gap: 8px; }
+    .institution-emblem { width: 34px; height: 34px; }
+  }
+  #recommendation-list { margin: 12px 0; }
+  #recommendation-list h4 { margin: 0; font-size: 16px; }
+  .project-tags { font-size: 13px; color: var(--accent); }
+  .project-conditions { margin: 6px 0; padding: 5px 8px; font-size: 13px; color: var(--muted); }
+  .estimate-cta { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; background: var(--tint); border-radius: 12px; padding: 18px 20px; margin: 22px 0 28px; }
+  .estimate-cta .btn { margin-left: auto; }
+  .estimate-fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); gap: 8px; margin: 10px 0; }
+  .estimate-fields input { width: 100%; min-width: 0; }
+  .estimate-history { display: grid; gap: 10px; margin-top: 16px; }
+  .estimate-history h4 { margin: 0 0 4px; }
+  .estimate-history p { margin: 4px 0; overflow-wrap: anywhere; }
+  .estimate-history a { color: var(--accent); font-size: 13px; }
+  #school-line-notices { margin-top: 18px; }
+  #school-line-notices summary { color: var(--accent); cursor: pointer; }
+  #estimate-filter { margin-top: 18px; }
+  #more-history { margin-top: 12px; }
+  @media print { #estimate-filter, #more-history { display: none !important; } }
+  @media print { .estimate-cta, #more-projects { display: none !important; } }
+    .option span small { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; font-weight: 400; }
+    .options .option input {
+      appearance: none;
+      border-radius: 50%;
+      border: 1.5px solid var(--stroke);
+      background: var(--paper);
+      transition: border-width .18s var(--ease), border-color .18s;
+    }
+    .options .option input:checked { border: 5px solid var(--accent); }
+    .btn, .option, .preference-row, .field, .major-card, .result-card, .stage, .motion input {
+      transition: color 160ms, background-color 180ms, border-color 180ms, box-shadow 180ms, transform .2s var(--ease);
+    }
+    .btn { min-height: 46px; }
+    .btn.primary { box-shadow: 0 4px 11px color-mix(in srgb, var(--accent) 18%, transparent); }
+    .btn:active, .option:active { transform: scale(.985); }
+    .field:focus, .preference-select:focus { border-color: var(--accent); }
+    .field::placeholder { color: var(--muted); }
+    .field:disabled { color: var(--muted); }
+    .field-row .field { min-width: 0; }
+    #next { max-width: 100%; overflow-wrap: anywhere; }
+    .field, .preference-select { text-overflow: ellipsis; }
+    .major-card-heading { flex-wrap: wrap; }
+
+    .estimate-cta > div { flex: 1 1 240px; }
+    #recommendation-list, .estimate-history { gap: 16px; }
+    #recommendation-list article, .estimate-history article { padding: 20px; background: var(--paper); border-radius: 15px; }
+    #recommendation-list h4, .estimate-history h3 { font-size: 18px; margin-bottom: 8px; }
+    .institution-heading span { min-width: 0; text-wrap: balance; }
+    .institution-emblem { border-radius: 9px; }
+    #recommendation-list article p, .estimate-history article > p { margin: 6px 0; }
+    .project-tags { font-weight: 600; line-height: 1.8; }
+    .project-conditions { background: var(--soft); border: none; padding: 10px 13px; margin: 12px 0; }
+    .project-conditions summary { font-size: 13px; }
+    details > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      flex-shrink: 0;
+      border: solid currentColor;
+      border-width: 0 1.5px 1.5px 0;
+      transform: translateY(-2px) rotate(45deg);
+      transition: transform .24s var(--ease);
+      margin-right: 4px;
+    }
+    details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+    details[open] > summary { margin-bottom: 8px; }
+    details[open] > :not(summary) { animation: unfold .23s var(--ease); }
+    #estimate-title { margin: 15px 0 8px; }
+    #estimate-form { margin-top: 24px; }
+    #estimate-course, #estimate-search { width: 100%; }
+    #estimate-fields { gap: 12px; margin: 18px 0; grid-template-columns: repeat(4,minmax(0,1fr)); }
+    #estimate-fields input { width: 100%; font-size: 21px; font-weight: 650; color: var(--accent); padding: 8px 12px; }
+    .score-preview { font-variant-numeric: tabular-nums; padding: 12px 18px 18px; margin-bottom: 18px; background: var(--tint); border-radius: 13px; }
+    .score-preview label { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 14px; font-weight: 600; }
+    .score-preview output { font-size: 26px; color: var(--accent); font-weight: 750; }
+    .score-preview output small { color: var(--muted); font-size: 13px; margin-left: 6px; }
+    .score-track { height: 6px; background: color-mix(in srgb, var(--accent) 15%, transparent); border-radius: 8px; margin: 10px 4px 0; }
+    .score-track i { position: relative; display: block; height: 100%; background: var(--accent); border-radius: inherit; width: 0; transition: width .32s var(--ease); }
+    .score-track i::after { content: ""; position: absolute; right: -7px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--paper); }
+    #estimate-totals { background: transparent; padding: 0; margin: 12px 0 0; border: 0; font-weight: 650; color: var(--accent); }
+    #estimate-count, #all-history-label { margin-top: 10px; font-size: 13px; }
+    #all-history-label { display: block; }
+    .estimate-history .major-card { margin: 14px 0 0; padding: 15px; font-variant-numeric: tabular-nums; }
+    .estimate-history h4 { color: var(--accent); font-size: 16px; }
+    .estimate-history .major-card-heading { margin-top: 10px; }
+    .year-chart { margin: 14px 0; padding: 13px 12px; border-radius: 10px; background: var(--paper); }
+    .year-chart .score-track { background: var(--line); position: relative; margin: 9px 6px 15px; }
+    .year-chart .score-track i { background: color-mix(in srgb, var(--accent) 48%, var(--paper)); }
+    .year-chart .tick.cutoff { transform: translateX(-1px); }
+    .year-chart .tick { position: absolute; top: -3px; width: 2px; height: 15px; background: var(--ink); }
+    .year-chart .tick.median {
+      background: var(--good);
+      transform: rotate(45deg);
+      width: 8px;
+      height: 8px;
+      top: -9px;
+      margin-left: -4px;
+    }
+    .score-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; }
+    .score-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .score-legend span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .score-legend .cutoff-key::before { width: 2px; height: 11px; border-radius: 0; background: var(--ink); }
+    .score-legend .median-key::before { border-radius: 0; transform: rotate(45deg); background: var(--good); }
+    .estimate-history .gap-positive { color: var(--good); font-weight: 650; }
+    .estimate-history .gap-negative { color: var(--danger); font-weight: 650; }
+    #recommendation-method, #answer-details { margin-top: 12px; }
+    .notice { text-align: center; }
+    @keyframes unfold { from { opacity: .1; transform: translateY(-5px); } }
+    @keyframes pick { 0% { transform: scale(.75); } 63% { transform: scale(1.14); } }
+    @keyframes enter { from { opacity: .08; transform: translateY(10px); } }
+    @keyframes reveal { from { clip-path: circle(0 at var(--origin)); } to { clip-path: circle(145vmax at var(--origin)); } }
+    .options input:checked { animation: pick .26s var(--ease); }
+    .catalog-menu:not([hidden]), .error:not([hidden]) { animation: unfold .2s var(--ease); }
+    #estimate-totals:not([hidden]), #recommendation-list article { animation: enter .32s var(--ease) backwards; }
+    #recommendation-list article:nth-child(2) { animation-delay: 55ms; }
+    #recommendation-list article:nth-child(3) { animation-delay: 100ms; }
+    ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; animation: none; }
+    ::view-transition-new(root) { animation: reveal .48s cubic-bezier(.3,.65,.35,1); }
+    html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+    html[data-motion="off"] progress::-webkit-progress-value { transition: none; }
+    html[data-motion="off"]::view-transition-new(root) { animation: none; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+    @media (hover:hover) {
+      .themes button:hover::before { transform: scale(1.12); }
+      .btn:hover { transform: translateY(-1px); }
+      .btn:active { transform: scale(.975); }
+      #recommendation-list article:hover, .estimate-history article:hover { border-color: var(--stroke); box-shadow: var(--shadow); }
+    }
+    @media (min-width: 981px) {
+      .options.levels { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }
+      .levels .option { min-height: 77px; font-weight: 600; font-size: 16px; }
+    }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 248px minmax(0,1fr); gap: 16px; }
+      .shell { padding-inline: 18px; }
+      .stage { font-size: 13px; padding-inline: 6px; gap: 8px; }
+      .rail { padding-inline: 14px; }
+      .campus { margin-inline: -14px; }
+      #estimate-fields { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .result-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 850px) {
+      .layout { grid-template-columns: minmax(0,1fr); gap: 14px; }
+      .shell { max-width: 720px; padding: 0 14px 24px; }
+      .topbar { min-height: 68px; }
+      .brand { gap: 7px; font-size: 19px; }
+      .brand-mark { width: 32px; height: 32px; border-radius: 10px; }
+      .brand-mark::before { width: 21px; height: 20px; }
+      .appearance { gap: 11px; }
+      .rail { position: relative; padding: 16px 15px 9px; border-radius: 16px; }
+      .rail h1 { font-size: 17px; }
+      .progress-row { width: 57%; margin: 0 0 10px; }
+      #progress-label { font-size: 12px; }
+      progress { width: 57%; margin: 0 0 20px; height: 5px; }
+      .campus { position: absolute; width: 39%; height: 72px; right: 0; top: 0; margin: 0; mask-image: linear-gradient(90deg,transparent,#000 19%); }
+      .campus img { height: 100%; object-fit: cover; object-position: 60% 65%; }
+      .stages { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); margin-inline: -7px; gap: 2px; }
+      .stage { flex-direction: column; gap: 2px; font-size: 12px; padding: 5px 0; min-height: 48px; }
+      .stage-number { flex-basis: 21px; width: 21px; height: 21px; font-size: 11px; }
+      .stage-title { display: none; }
+      .stage-short { display: block; }
+      .stage[data-done="true"]:not([aria-current]) .stage-number { background: var(--tint); color: var(--accent); }
+      .panel { padding: 25px 20px; border-radius: 17px; min-height: 0; }
+      .option { font-size: 14px; min-height: 48px; padding: 10px 12px; }
+      .field, .preference-select { font-size: 16px; }
+      .controls { margin-top: 21px; padding-top: 16px; }
+      .btn { padding-inline: 14px; }
+      .btn.primary { padding-inline: 16px; }
+    }
+    @media (max-width: 540px) {
+      .brand small, .themes span { display: none; }
+      .themes { padding: 1px 3px; }
+      .themes button { width: 32px; }
+      .motion { font-size: 12px; gap: 5px; }
+      .motion input { width: 29px; }
+      .motion input:checked::before { transform: translateX(10px); }
+      .question-meta { margin-bottom: 12px; }
+      .kicker, .step-note { font-size: 12px; }
+      .options { gap: 8px; }
+      .estimate-cta, #recommendation-list article, .estimate-history article, .estimate-history .major-card { padding: 13px; }
+      #recommendation-list h4, .estimate-history h3 { font-size: 16px; }
+      .estimate-cta .btn, #estimate-form .btn { width: 100%; }
+      .major-card-heading { gap: 7px; }
+      .preference-row { gap: 5px; padding-left: 9px; grid-template-columns: minmax(0,1fr) 102px; }
+    }
+    @media (max-width: 365px) {
+      .shell { padding-inline: 10px; }
+      .topbar, .appearance { gap: 6px; }
+      .brand { font-size: 17px; }
+      .panel { padding-inline: 15px; }
+      .rail h1 { font-size: 15px; }
+    }
+    @media (forced-colors: active) {
+      .options .option input, .motion input { appearance: auto; }
+      .themes button::before { forced-color-adjust: none; }
+      .themes button[aria-pressed="true"] { outline: 2px solid; }
+    }
+    @media print {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .score-preview, #back-to-recommendations, #estimate-form .btn { display: none; }
+    }
   </style>
 </head>
 <body>
   <main class="shell">
     <header class="topbar">
-      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>报哪儿</div>
-      <span class="step-note" id="step-note"></span>
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>报哪儿<small>Baonaerr</small></div>
+      <div class="appearance">
+        <label class="motion"><input type="checkbox" id="reduce-motion" role="switch">减少动效</label>
+        <div class="themes" role="group" aria-label="主题颜色">
+          <span id="theme-name" aria-hidden="true">晴蓝</span>
+          <button type="button" data-setting="blue" title="晴蓝" aria-label="晴蓝"></button>
+          <button type="button" data-setting="clay" title="陶橙" aria-label="陶橙"></button>
+          <button type="button" data-setting="night" title="夜间" aria-label="夜间"></button>
+        </div>
+      </div>
     </header>
     <div class="layout">
       <aside class="rail">
-        <h1>考研择校定位</h1>
-        <p class="rail-intro">从报考方向到可接受的风险，整理你的院校初筛范围。</p>
-        <div class="progress-row"><span>答题进度</span><span id="progress-label"></span></div>
+        <div class="progress-row"><h1>考研择校定位</h1><span id="progress-label"></span></div>
         <progress id="progress" aria-label="答题进度" value="0"></progress>
         <nav aria-label="问卷阶段"><ol class="stages" id="stages"></ol></nav>
+        <div class="campus" aria-hidden="true"><img src="assets/campus.webp" width="920" height="460" alt=""></div>
       </aside>
       <div>
         <section class="panel" aria-label="答题区">
           <noscript>请在启用 JavaScript 的浏览器中打开此问卷。</noscript>
           <form id="question-form" novalidate hidden>
-            <p class="kicker" id="kicker"></p>
+            <div class="question-meta">
+              <p class="kicker" id="kicker"></p>
+              <span class="step-note" id="step-note"></span>
+            </div>
             <p class="context" id="context" hidden></p>
             <fieldset>
               <legend id="prompt" tabindex="-1"></legend>
@@ -187,6 +586,13 @@
             <p class="kicker">问卷已完成</p>
             <h2 id="result-title" class="result-title" tabindex="-1">你的择校推荐</h2>
             <section class="major-report" aria-labelledby="recommendation-title">
+              <div class="estimate-cta">
+                <div>
+                  <strong>下一步 · 估分择校</strong>
+                  <p class="major-meta" id="estimate-coverage"></p>
+                </div>
+                <button class="btn primary" id="open-estimates" type="button">进入估分择校 →</button>
+              </div>
               <h3 id="recommendation-title">推荐项目</h3>
               <p class="major-meta" id="recommendation-summary"></p>
               <div id="recommendation-list" class="major-list"></div>
@@ -195,13 +601,6 @@
                 <summary>推荐依据</summary>
                 <p class="major-meta">排序使用问卷匹配分。专业代码最高 35 分，初试科目 30 分，地域 25 分，研究方向 20 分，院校层次 15 分，报考对象 10 分。学费、学制、统考名额和换科限制按已核实的底线筛选。各项证据的缺口可在项目卡片展开查看。</p>
               </details>
-              <div class="estimate-cta">
-                <div>
-                  <strong>下一步 · 估分择校</strong>
-                  <p class="major-meta" id="estimate-coverage"></p>
-                </div>
-                <button class="btn primary" id="open-estimates" type="button">进入估分择校 →</button>
-              </div>
             </section>
             <div class="brief" id="brief"></div>
             <section class="major-report" id="major-report" aria-labelledby="major-report-title" hidden>
@@ -456,13 +855,13 @@
 
     const questionIndexes = new Map(questions.map((question, index) => [question.id, index]).filter(([id]) => id));
     const stages = [
-      { title: "本科背景与复试偏好", start: 0 },
-      { title: "报考专业与学位类型", start: 4 },
-      { title: "备考条件与初试科目", start: 6 },
-      { title: "目标院校层次", start: questionIndexes.get("tierPreferences") },
-      { title: "培养地域偏好", start: questionIndexes.get("regionPreferences") },
-      { title: "择校因素与就读条件", start: questionIndexes.get("institution") },
-      { title: "报考风险偏好", start: questionIndexes.get("minSeats") }
+      { title: "本科背景与复试偏好", short: "背景", start: 0 },
+      { title: "报考专业与学位类型", short: "专业", start: 4 },
+      { title: "备考条件与初试科目", short: "备考", start: 6 },
+      { title: "目标院校层次", short: "层次", start: questionIndexes.get("tierPreferences") },
+      { title: "培养地域偏好", short: "地域", start: questionIndexes.get("regionPreferences") },
+      { title: "择校因素与就读条件", short: "条件", start: questionIndexes.get("institution") },
+      { title: "报考风险偏好", short: "风险", start: questionIndexes.get("minSeats") }
     ];
 
     const UNDECIDED = Symbol("undecided");
@@ -482,6 +881,85 @@
     const form = get("question-form");
     const response = get("response");
     const results = get("results");
+
+    const root = document.documentElement;
+    const motionControl = get("reduce-motion");
+    const systemMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const themeButtons = document.querySelectorAll("[data-setting]");
+    let themeTransition;
+
+    function syncMotion() {
+      const reduced = motionControl.checked || systemMotion.matches;
+      root.dataset.motion = reduced ? "off" : "on";
+      motionControl.disabled = systemMotion.matches;
+      motionControl.closest("label").title = systemMotion.matches ? "已跟随系统减少动效" : "";
+      if (reduced) {
+        themeTransition?.skipTransition();
+        document.getAnimations().forEach(animation => animation.cancel());
+      }
+    }
+
+    function restoreMotion() {
+      let saved = false;
+      try { saved = localStorage.getItem("baonaerr-motion") === "off"; } catch {}
+      motionControl.checked = saved || systemMotion.matches;
+      syncMotion();
+    }
+    restoreMotion();
+    systemMotion.addEventListener("change", restoreMotion);
+    motionControl.addEventListener("change", () => {
+      syncMotion();
+      try { localStorage.setItem("baonaerr-motion", root.dataset.motion); } catch {}
+    });
+
+    function applyTheme(name) {
+      root.dataset.theme = name;
+      for (const button of themeButtons) {
+        const selected = button.dataset.setting === name;
+        button.setAttribute("aria-pressed", String(selected));
+        if (selected) get("theme-name").textContent = button.title;
+      }
+      document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue("--canvas").trim();
+    }
+    applyTheme(root.dataset.theme);
+    for (const button of themeButtons) {
+      button.addEventListener("click", () => {
+        const name = button.dataset.setting;
+        if (name === root.dataset.theme && !themeTransition) return;
+        const change = () => {
+          applyTheme(name);
+          try { localStorage.setItem("baonaerr-theme", name); } catch {}
+        };
+        if (!document.startViewTransition || root.dataset.motion === "off") {
+          change();
+          return;
+        }
+        const box = button.getBoundingClientRect();
+        root.style.setProperty("--origin", (box.x + box.width / 2) + "px " + (box.y + box.height / 2) + "px");
+        themeTransition?.skipTransition();
+        const transition = document.startViewTransition(change);
+        themeTransition = transition;
+        // A second theme choice can skip the previous reveal.
+        transition.ready.catch(() => {});
+        transition.finished.then(() => {
+          if (themeTransition === transition) themeTransition = undefined;
+        });
+      });
+    }
+
+    function enterView(view, direction, focus) {
+      focus.focus({preventScroll: true});
+      if (window.scrollY > 0) window.scrollTo(0, 0);
+      view.getAnimations().forEach(animation => animation.cancel());
+      if (!direction || root.dataset.motion === "off" || !view.animate) return;
+      const isQuestion = view === form;
+      const offset = direction * (isQuestion ? 14 : 18);
+      const start = isQuestion ? "translateX(" + offset + "px)" : "translateY(" + offset + "px)";
+      view.animate([
+        {opacity: .18, transform: start},
+        {opacity: 1, transform: "translate(0, 0)"}
+      ], {duration: isQuestion ? 225 : 310, easing: "cubic-bezier(.18,.78,.22,1)"});
+    }
 
     function element(tag, text, className) {
       const node = document.createElement(tag);
@@ -1049,7 +1527,7 @@
       get("progress").max = TOTAL;
       get("progress").value = completed;
       get("progress-label").textContent = completed + " / " + TOTAL;
-      get("step-note").textContent = current === TOTAL ? "定位结果" : "第 " + (current + 1) + " 题 / 共 " + TOTAL + " 题";
+      get("step-note").textContent = current === TOTAL ? "" : "第 " + (current + 1) + " 题 / 共 " + TOTAL + " 题";
       const firstOpen = firstUnanswered();
       const stageList = get("stages");
       stageList.replaceChildren();
@@ -1062,16 +1540,14 @@
         button.dataset.done = String(answers.slice(stage.start, end).every((answer) => answer !== undefined));
         if (current < TOTAL && stageAt(current) === index) button.setAttribute("aria-current", "step");
         const number = element("span", String(index + 1).padStart(2, "0"), "stage-number");
+        if (button.dataset.done === "true" && !button.hasAttribute("aria-current")) number.textContent = "✓";
         number.setAttribute("aria-hidden", "true");
-        button.append(number, element("span", stage.title));
+        button.setAttribute("aria-label", stage.title);
+        button.append(number, element("span", stage.title, "stage-title"), element("span", stage.short, "stage-short"));
         button.addEventListener("click", () => navigate(stage.start));
         item.append(button);
         stageList.append(item);
       });
-      const active = stageList.querySelector('[aria-current="step"]');
-      if (active && stageList.scrollWidth > stageList.clientWidth) {
-        stageList.scrollLeft += active.getBoundingClientRect().left - stageList.getBoundingClientRect().left - 4;
-      }
     }
 
     function contextText(index) {
@@ -1129,7 +1605,7 @@
         return;
       }
       if (question.options) {
-        const options = element("div", undefined, "options");
+        const options = element("div", undefined, current === 0 ? "options levels" : "options");
         question.options.forEach((option, index) => {
           const label = element("label", undefined, "option");
           const input = element("input");
@@ -1137,14 +1613,20 @@
           input.name = "answer";
           input.value = String(index);
           input.checked = saved === index;
-          label.append(input, element("span", option));
+          const text = element("span", option);
+          if (current === 0 && option.includes("（")) {
+            const [level, schools] = option.split("（");
+            text.textContent = level;
+            text.append(element("small", schools.replace(/）$/, "")));
+          }
+          label.append(input, text);
           options.append(label);
         });
         response.append(options);
       }
     }
 
-    function renderQuestion(moveFocus = true) {
+    function renderQuestion(direction = 1) {
       results.hidden = true;
       form.hidden = false;
       const question = questions[current];
@@ -1165,7 +1647,7 @@
       renderResponse(question, answers[current]);
       clearError();
       renderProgress();
-      if (moveFocus) get("prompt").focus();
+      if (direction) enterView(form, direction, get("prompt"));
     }
 
     function readCurrent() {
@@ -1211,12 +1693,13 @@
         const emptyNewPreference = questions[current].type === "preference" && !draft.length && answers[current] === undefined;
         if (!emptyNewPreference && (draft !== undefined || current === 4 || questions[current].type === "number")) saveCurrent(draft);
       }
+      const previous = current;
       current = Math.min(index, firstUnanswered());
       if (current === TOTAL) {
         renderResults();
         return;
       }
-      renderQuestion();
+      renderQuestion(Math.sign(current - previous));
     }
 
     function sectionContent(target, title, rows) {
@@ -1290,7 +1773,7 @@
       });
       renderProgress();
       document.dispatchEvent(new Event("questionnaire-results"));
-      get("result-title").focus();
+      enterView(results, 1, get("result-title"));
     }
 
     form.addEventListener("input", clearError);
@@ -1321,62 +1804,25 @@
       if (!window.confirm("清空本次答案并重新开始？")) return;
       answers.fill(undefined);
       current = 0;
-      renderQuestion();
+      renderQuestion(-1);
     });
 
-    renderQuestion(false);
+    renderQuestion(0);
   </script>
   <!-- BEGIN CONNECTED RESULTS -->
-<style>
-  .institution-heading {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    line-height: 1.45;
-    overflow-wrap: anywhere;
-  }
-  .institution-emblem {
-    flex: 0 0 auto;
-    width: 40px;
-    height: 40px;
-    padding: 2px;
-    object-fit: contain;
-    background: white;
-    border-radius: 6px;
-  }
-  @media (max-width: 480px) {
-    .institution-heading { gap: 8px; }
-    .institution-emblem { width: 34px; height: 34px; }
-  }
-  #recommendation-list { margin: 12px 0; }
-  #recommendation-list h4 { margin: 0; font-size: 16px; }
-  .project-tags { font-size: 13px; color: var(--purple-ink); }
-  .project-conditions { margin: 6px 0; padding: 5px 8px; font-size: 13px; color: var(--muted); }
-  .estimate-cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: var(--lavender); border-radius: 12px; padding: 14px; margin: 15px 0; }
-  .estimate-cta .btn { margin-left: auto; }
-  .estimate-fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); gap: 8px; margin: 10px 0; }
-  .estimate-fields input { width: 100%; min-width: 0; }
-  .estimate-history { display: grid; gap: 10px; margin-top: 16px; }
-  .estimate-history h4 { margin: 0 0 4px; }
-  .estimate-history p { margin: 4px 0; overflow-wrap: anywhere; }
-  .estimate-history a { color: var(--purple-ink); font-size: 13px; }
-  #school-line-notices { margin-top: 18px; }
-  #school-line-notices summary { color: var(--purple-ink); cursor: pointer; }
-  #estimate-filter { margin-top: 18px; }
-  #more-history { margin-top: 12px; }
-  @media print { #estimate-filter, #more-history { display: none !important; } }
-  @media print { .estimate-cta, #more-projects { display: none !important; } }
-</style>
 <template id="estimate-template">
   <section id="estimate-view" aria-labelledby="estimate-title" hidden>
     <button class="text-button" id="back-to-recommendations" type="button">← 返回推荐项目</button>
-    <p class="kicker">问卷完成后 · 估分择校</p>
     <h2 id="estimate-title" class="result-title" tabindex="-1">估分择校</h2>
     <p id="estimate-intro" class="major-meta"></p>
     <form id="estimate-form">
       <label for="estimate-course" class="field-label">选择要对照的初试科目组合</label>
       <select id="estimate-course" class="field" required></select>
       <div class="estimate-fields" id="estimate-fields"></div>
+      <div class="score-preview">
+        <label for="score-sum"><span id="score-label">已填科目小计</span><output id="score-sum"></output></label>
+        <div class="score-track" aria-hidden="true"><i id="score-fill"></i></div>
+      </div>
       <button class="btn primary" type="submit">对照历年成绩</button>
     </form>
     <p id="estimate-totals" class="brief" role="status" hidden></p>
@@ -1404,6 +1850,7 @@
   const {catalog, history, emblems = {}} = JSON.parse(get("connected-project-data").textContent);
   const captions = ["政治／综合", "外国语", "业务课一", "业务课二"];
   const limits = [100, 100, 150, 150];
+  const maximum = limits.reduce((sum, value) => sum + value, 0);
   const regionProvinces = {
     "华东":["上海","江苏","浙江","安徽","福建","江西","山东"],
     "华南":["广东","广西","海南"], "华中":["河南","湖北","湖南"],
@@ -1631,19 +2078,27 @@
   }
 
   function historyLines(season,total,values,examCodes) {
-    const lines = [];
-    if (!season.cutoff) return ["该年复试分数线暂无记录。"];
-    lines.push("复试总分线 " + season.cutoff.total + " · 单科线 " + season.cutoff.subjects.join(" / ") +
-      (season.cutoff_scope ? " · " + season.cutoff_scope : ""));
-    if (!season.comparable_exams) return [...lines,"当年科目组合尚未确认，仅展示原始历史线。"];
-    if (season.comparable_exams.join("/") !== examCodes) return [...lines,"科目组合不同，仅展示原始历史线。"];
+    if (!season.cutoff) return [{text: "该年复试分数线暂无记录。"}];
+    const lines = [{text: "复试总分线 " + season.cutoff.total + " · 单科线 " + season.cutoff.subjects.join(" / ") +
+      (season.cutoff_scope ? " · " + season.cutoff_scope : "")}];
+    if (!season.comparable_exams) return [...lines,{text: "当年科目组合尚未确认，仅展示原始历史线。"}];
+    if (season.comparable_exams.join("/") !== examCodes) return [...lines,{text: "科目组合不同，仅展示原始历史线。"}];
     if (total === undefined) return lines;
     const delta = total - season.cutoff.total;
     const below = season.cutoff.subjects.flatMap((line,i) => values[i] < line ? [captions[i] + "差 " + (line - values[i]) + " 分"] : []);
-    const outcome = delta < 0 || below.length ? "未达复试线" : "达到总分和单科线";
-    lines.push(outcome + " · 总分差 " + signed(delta) + " 分" + (below.length ? " · " + below.join("、") : ""));
+    const passed = delta >= 0 && !below.length;
+    const outcome = passed ? "达到总分和单科线" : "未达复试线";
+    lines.push({
+      text: outcome + " · 总分差 " + signed(delta) + " 分" + (below.length ? " · " + below.join("、") : ""),
+      style: passed ? "gap-positive" : "gap-negative"
+    });
     const median = season.admitted?.initial?.median;
-    if (median != null) lines.push("较拟录取初试中位数 " + signed(total-median) + " 分" + (season.mixed_scope ? "（按公示合并口径）" : ""));
+    if (median != null) {
+      lines.push({
+        text: "较拟录取初试中位数 " + signed(total-median) + " 分" + (season.mixed_scope ? "（按公示合并口径）" : ""),
+        style: total >= median ? "gap-positive" : "gap-negative"
+      });
+    }
     return lines;
   }
 
@@ -1651,12 +2106,34 @@
     return (number > 0 ? "+" : "") + number;
   }
 
+  function scoreChart(season, total) {
+    const chart = element("div", undefined, "year-chart");
+    const track = element("div", undefined, "score-track");
+    track.setAttribute("aria-hidden", "true");
+    const fill = element("i");
+    fill.style.width = total / maximum * 100 + "%";
+    const legend = element("div", undefined, "score-legend");
+    legend.append(element("span", "估分 " + total));
+    track.append(fill);
+    function mark(value, label, type) {
+      const tick = element("span", undefined, "tick " + type);
+      tick.style.left = value / maximum * 100 + "%";
+      track.append(tick);
+      legend.append(element("span", label + " " + value, type + "-key"));
+    }
+    mark(season.cutoff.total, "复试线", "cutoff");
+    const median = season.admitted?.initial?.median;
+    if (median != null) mark(median, "拟录取初试中位数", "median");
+    chart.append(track, legend);
+    return chart;
+  }
+
   function renderEstimate(values) {
     const total = values?.reduce((sum,score) => sum+score,0);
     const list = get("estimate-results");
     list.replaceChildren();
     get("estimate-totals").hidden = total === undefined;
-    get("estimate-totals").textContent = total === undefined ? "" : "你的估分总计 " + total + " 分";
+    get("estimate-totals").textContent = total === undefined ? "" : "已按 " + total + " 分对照历年成绩";
     const query = normalized(historySearch.value).toLowerCase();
     const pool = query && allHistory.checked ? history.programs : historicalProjects;
     const ranked = pool.filter((project) =>
@@ -1684,7 +2161,12 @@
           card.append(detail);
           continue;
         }
-        for (const line of historyLines(year,total,values,course.value)) detail.append(element("p",line));
+        if (values && year.cutoff && year.comparable_exams?.join("/") === course.value) {
+          detail.append(scoreChart(year, total));
+        }
+        for (const line of historyLines(year,total,values,course.value)) {
+          detail.append(element("p",line.text,line.style));
+        }
         for (const special of year.additional_cutoffs ?? []) {
           detail.append(element("p",special.label + "总分线 " + special.total + " · 单科线 " + special.subjects.join(" / "),"major-meta"));
         }
@@ -1719,7 +2201,6 @@
   function openEstimate() {
     results.hidden = true;
     estimate.hidden = false;
-    get("step-note").textContent = "估分择校";
     const currentCourse = course.value;
     historySearch.value = "";
     allHistory.checked = !historicalProjects.length;
@@ -1742,8 +2223,8 @@
     scoreForm.hidden = !combos.length;
     get("estimate-filter").hidden = !history.programs.length;
     renderEstimate();
-    get("estimate-title").focus();
-    window.scrollTo(0,0);
+    updateScorePreview();
+    enterView(estimate, 1, get("estimate-title"));
   }
 
   for (const [i,name] of captions.entries()) {
@@ -1755,12 +2236,28 @@
     field.step = "1";
     field.required = true;
   }
+  const scoreInputs = Array.from(get("estimate-fields").querySelectorAll("input"));
+  function updateScorePreview() {
+    const invalid = scoreInputs.some(input => input.validity.badInput || (input.value && !input.validity.valid));
+    const partial = scoreInputs.some(input => !input.value);
+    const total = scoreInputs.reduce((sum, input) => sum + (input.valueAsNumber || 0), 0);
+    get("score-label").textContent = invalid ? "请检查分数范围" : partial ? "已填科目小计" : "初试估分总计";
+    get("score-sum").replaceChildren(invalid ? "—" : String(total), element("small", "/ " + maximum + " 分"));
+    get("score-fill").style.width = (invalid ? 0 : total / maximum * 100) + "%";
+  }
   scoreForm.addEventListener("submit",(event) => {
     event.preventDefault();
-    estimateValues = captions.map((_,i) => get("estimate-score-" + i).valueAsNumber);
+    estimateValues = scoreInputs.map(input => input.valueAsNumber);
     renderEstimate(estimateValues);
+    const firstChart = get("estimate-results").querySelector(".year-chart");
+    if (firstChart?.animate && root.dataset.motion === "on") {
+      firstChart.animate([{opacity: 0, transform: "translateY(8px)"}, {opacity: 1, transform: "translateY(0)"}],
+        {duration: 300, easing: "ease-out"});
+    }
   });
-  scoreForm.addEventListener("input",() => {
+  scoreForm.addEventListener("input",(event) => {
+    updateScorePreview();
+    if (!estimateValues && event.target !== course) return;
     estimateValues = undefined;
     renderEstimate();
   });
@@ -1804,8 +2301,7 @@
   get("back-to-recommendations").addEventListener("click",() => {
     estimate.hidden = true;
     results.hidden = false;
-    get("step-note").textContent = "定位结果";
-    get("open-estimates").focus();
+    enterView(results, -1, get("open-estimates"));
   });
 })();
 </script>
