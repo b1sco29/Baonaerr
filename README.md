@@ -29,6 +29,7 @@
 | 数据 | 当前覆盖 |
 | --- | --- |
 | 院校和专业 | 936 个招生单位、775 条硕士专业条目，另有 19 条研究方向样本 |
+| 院校标识 | 936 个招生单位中有 934 个可显示，另有 139 个国科大培养单位。部分使用上级或依托单位的标识，另有 4 所使用官网校名。 |
 | 2027 年招生目录 | 推荐页可查 2,431 个项目组，涉及 601 个专业代码 |
 | 2024–2026 年专业历史数据 | 目前覆盖 5 所学校，其中包括国科大 136 个有复试线的培养单位。共收录 1,813 条复试线和 5 条专项线 |
 | 2024–2026 年校级公告 | 34 所自划线院校，可从估分页打开原文 |
@@ -42,6 +43,7 @@
 
 | 文件 | 内容 |
 | --- | --- |
+| [emblems.json](data/emblems.json) | 招生代码、标识归属、图片出处和缺图记录。图片在 [assets/emblems](assets/emblems/) 中。 |
 | [chsi-institutions.json](data/chsi-institutions.json) | 院校库 |
 | [chsi-masters-majors.json](data/chsi-masters-majors.json) | 学硕和专硕专业库 |
 | [chsi-research-directions-sample.json](data/chsi-research-directions-sample.json) | 研究方向样本 |
@@ -60,7 +62,7 @@
 
 ## 更新数据
 
-修改 `data/` 下的 JSON 后，在仓库根目录用 Python 3 跑下面两条命令，把新数据写回网页。提交时把 JSON 和 `index.html` 一起带上。
+修改 `data/` 下的 JSON 后，在仓库根目录用 Python 3 跑下面两条命令，把新数据写回网页。提交时把 JSON 和 `index.html` 一起带上。更新校徽或所徽时，也要提交对应的 `assets/emblems/` 图片。
 
 ```bash
 python scripts/embed-majors.py

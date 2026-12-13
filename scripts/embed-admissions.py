@@ -83,7 +83,20 @@ for row in grouped.values():
     }.values())
     index[row["major"]].append(row)
 
-payload = json.dumps({"catalog":index, "history":historical}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+emblems = {}
+for code, record in load("emblems.json")["records"].items():
+    filename = record["file"]
+    if not filename:
+        continue
+    if not re.fullmatch(r"[0-9]{5}(?:-[0-9]{5})?\.webp", filename):
+        raise ValueError(f"Invalid emblem filename for {code}")
+    if not (root / "assets" / "emblems" / filename).is_file():
+        raise FileNotFoundError(filename)
+    emblems[code] = {"file": filename}
+    if record["kind"] in ("parent", "parent_wordmark"):
+        emblems[code]["parent"] = record["owner"]
+
+payload = json.dumps({"catalog":index, "history":historical, "emblems":emblems}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 source = quiz.read_text(encoding="utf-8")
 pattern = re.compile(r'(<script type="application/json" id="connected-project-data">).*?(</script>)', re.S)
 updated, matches = pattern.subn(lambda match: match[1] + payload + match[2], source)
