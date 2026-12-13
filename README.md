@@ -8,8 +8,8 @@
 
 <p align="center">
   <a href="https://b1sco29.github.io/Baonaerr/"><strong>在线择校 ↗</strong></a>　·
-  <a href="https://github.com/b1sco29/Baonaerr/releases/download/v0.1.1/Baonaerr-0.1.1.zip">下载离线版</a>　·
-  <a href="https://github.com/b1sco29/Baonaerr/releases/tag/v0.1.1">0.1.1 更新日志</a>
+  <a href="https://github.com/b1sco29/Baonaerr/releases/download/v0.1.1v01a/Baonaerr-0.1.1v01a.zip">下载离线版</a>　·
+  <a href="https://github.com/b1sco29/Baonaerr/releases/tag/v0.1.1v01a">0.1.1v01a 更新日志</a>
 </p>
 
 报哪儿帮你从考研招生目录里挑出值得细看的项目。复习到一半，可以先按专业、初试科目、城市和预算缩小范围。等有了估分，再回来看看这几所学校往年招到了多少分。

@@ -8,8 +8,8 @@
 
 <p align="center">
   <a href="https://b1sco29.github.io/Baonaerr/"><strong>Try Baonaerr ↗</strong></a>　·
-  <a href="https://github.com/b1sco29/Baonaerr/releases/download/v0.1.1/Baonaerr-0.1.1.zip">Download the offline ZIP</a>　·
-  <a href="https://github.com/b1sco29/Baonaerr/releases/tag/v0.1.1">What’s new in 0.1.1</a>
+  <a href="https://github.com/b1sco29/Baonaerr/releases/download/v0.1.1v01a/Baonaerr-0.1.1v01a.zip">Download the offline ZIP</a>　·
+  <a href="https://github.com/b1sco29/Baonaerr/releases/tag/v0.1.1v01a">What’s new in 0.1.1v01a</a>
 </p>
 
 Baonaerr helps applicants to master’s programs in China build a shortlist. Start with your intended field, exam subjects, preferred cities and budget. Once you have an estimated score, compare it with historical cutoffs and the scores of provisionally admitted students.
