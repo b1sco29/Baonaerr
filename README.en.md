@@ -56,13 +56,17 @@ The median uses the combined group in the published list. Open the links under e
 
 ## Data coverage
 
-| Dataset | Included in 0.1.1 |
+| Dataset | Current checkout |
 | :--- | :--- |
 | Directory | 936 admitting institutions, 775 master’s program entries and 19 sample research areas |
-| 2027 admissions catalog | 2,431 program groups across 601 program codes |
+| 2027 admissions catalog | 2,439 program groups across 601 program codes at 109 admitting institutions |
 | 2024–2026 program history | 5 universities, including 136 units of the University of Chinese Academy of Sciences (UCAS) with recorded cutoffs. 1,813 cutoff records and 5 special-track cutoffs |
 | University notices | 103 notices from 34 universities that set their own cutoffs |
 | Emblems and wordmarks | 934 admitting institutions plus 139 UCAS units. Some use a parent or host institution’s mark or official lettering |
+
+**How filters work.** Each institution has one category. Excluding “other 985” and “other Double First-Class” keeps the 211-only group and C9. UCAS and military institutions have their own categories. The questionnaire shows the number of institutions in the directory and in the current catalog for each category.
+
+**Where you’ll study.** Of 2,439 groups, 767 have a city-level arrangement, 255 have partial or conditional information, and 1,417 have a reference address only. City exclusions use explicit study locations, including required stages. A contact address can affect ranking. Click a location to check the source.
 
 Admissions data was compiled on **December 12, 2026**. Emblems were updated on **December 13, 2026**. Coverage varies by program and year. 暂无记录 means a record is unavailable. Applicant scores are stored as aggregates. See `sources` and `source_files` for the underlying notices and scope.
 
@@ -74,6 +78,7 @@ Sources include institutional websites and the national graduate admissions port
 | File | Contents |
 | :--- | :--- |
 | [emblems.json](data/emblems.json) | Institution codes, mark owners, image sources and missing entries. [Image files](assets/emblems/) |
+| [institution-profiles.json](data/institution-profiles.json) | Exclusive questionnaire categories, institution and UCAS contact cities, and location evidence for the 2027 catalog |
 | [chsi-institutions.json](data/chsi-institutions.json) | Institution directory |
 | [chsi-masters-majors.json](data/chsi-masters-majors.json) | Academic and professional master’s programs |
 | [chsi-research-directions-sample.json](data/chsi-research-directions-sample.json) | Sample research areas |
